@@ -82,52 +82,57 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .mwdes+.mwrow{margin-top:30px}
 .mwrow .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .mwnote{font-size:13px;color:var(--mut);margin:12px auto 0;max-width:22rem;text-align:center;text-wrap:balance}
+#lng{position:fixed;top:10px;right:58px;z-index:50;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:var(--mut);display:grid;place-items:center;cursor:pointer;font:700 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.06em}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 </head>
 <body data-v="umum">
+<button id="lng" type="button" aria-label="English">EN</button>
 <button id="snd" type="button" aria-label="Matikan musik" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
 <section id="intro" aria-label="Pembuka">
   <div class="orb3" aria-hidden="true"></div>
   <h2>MyWish <span>2027</span></h2>
-  <p class="s">Generator ucapan personal, kirim lewat WhatsApp.</p>
+  <p class="s" id="i_s">Generator ucapan personal, kirim lewat WhatsApp.</p>
   <button class="btn p" id="go" type="button">Mulai bikin</button>
   <a class="credit" href="https://github.com/hansvier" target="_blank" rel="noopener">Made with love &amp; grace by <b>reiv</b> <span aria-hidden="true">&middot;</span> 2026</a>
 </section>
 <div class="wrap">
   <h1>MyWish <span style="color:var(--acc)">2027</span></h1>
-  <p class="lead">Isi tiga langkah di bawah, lalu kirim lewat WhatsApp. Tidak ada data yang disimpan.</p>
+  <p class="lead" id="i_lead">Isi tiga langkah di bawah, lalu kirim lewat WhatsApp. Tidak ada data yang disimpan.</p>
 
   <section class="step">
-    <p class="sn"><i>1</i>Tentang kamu</p>
-    <label for="fn">Nama kamu</label>
+    <p class="sn"><i>1</i><span id="i_s1">Tentang kamu</span></p>
+    <label for="fn" id="i_fn">Nama kamu</label>
     <input id="fn" maxlength="30" placeholder="Nama yang dikenal penerima" autocomplete="off">
-    <label for="fw">Nomor WhatsApp kamu</label>
+    <label for="fw" id="i_fw">Nomor WhatsApp kamu</label>
     <input id="fw" inputmode="tel" maxlength="20" placeholder="08xx, untuk menerima balasan" autocomplete="off">
   </section>
 
   <section class="step">
-    <p class="sn"><i>2</i>Untuk siapa</p>
+    <p class="sn"><i>2</i><span id="i_s2">Untuk siapa</span></p>
     <span class="lab" id="lv">Jenis ucapan</span>
     <div class="seg" id="ver" role="group" aria-labelledby="lv"></div>
-    <label for="nm">Nama penerima</label>
+    <span class="lab" id="lg_l">Bahasa ucapan</span>
+    <div class="seg two" id="lg" role="group" aria-labelledby="lg_l"></div>
+    <label for="nm" id="i_nm">Nama penerima</label>
     <input id="nm" maxlength="40" placeholder="Misalnya Daniel" autocomplete="off">
-    <label for="ph">Nomor WhatsApp penerima, boleh dikosongkan</label>
+    <label for="ph" id="i_ph">Nomor WhatsApp penerima, boleh dikosongkan</label>
     <input id="ph" inputmode="tel" maxlength="20" placeholder="Kosongkan kalau mau pilih chat di WhatsApp" autocomplete="off">
   </section>
 
   <section class="step">
-    <p class="sn"><i>3</i>Kirim</p>
+    <p class="sn"><i>3</i><span id="i_s3">Kirim</span></p>
     <span class="lab" id="ls">Gaya pesan</span>
     <div class="seg" id="sty" role="group" aria-labelledby="ls"></div>
     <div class="card">
-      <span class="lab">Link pribadi</span>
+      <span class="lab" id="i_lk">Link pribadi</span>
       <div class="link" id="lk"></div>
-      <label for="msg">Pesan undangan, bisa diedit</label>
+      <label for="msg" id="i_msg">Pesan undangan, bisa diedit</label>
       <textarea id="msg"></textarea>
     </div>
     <div class="card">
-      <span class="lab">Kartu quote</span>
-      <p class="note">Pilih desainnya, quote-nya acak. Di HP, tombol bagikan membuka pilihan aplikasi, pilih WhatsApp lalu penerimanya.</p>
+      <span class="lab" id="i_cq">Kartu quote</span>
+      <p class="note" id="i_cn">Pilih desainnya, quote-nya acak. Di HP, tombol bagikan membuka pilihan aplikasi, pilih WhatsApp lalu penerimanya.</p>
       <div id="mwc"></div>
     </div>
     <p class="req" id="rq" aria-live="polite"></p>
@@ -145,8 +150,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 {
 const C = JSON.parse(document.getElementById('cfg').textContent);
 const $ = id => document.getElementById(id);
-const V = [['umum', 'Umum'], ['pasangan', 'Pasangan'], ['keluarga', 'Keluarga']];
-const ST = [['hangat', 'Hangat'], ['singkat', 'Singkat'], ['doa', 'Doa']];
+let UL = 'id';
+try { const p = new URLSearchParams(location.search).get('lang'); UL = p === 'en' || p === 'id' ? p : (localStorage.getItem('mywish.lang') === 'en' ? 'en' : 'id'); } catch (e) {}
+const UI = {
+  id: { go: 'Mulai bikin', s: 'Generator ucapan personal, kirim lewat WhatsApp.', lead: 'Isi tiga langkah di bawah, lalu kirim lewat WhatsApp. Tidak ada data yang disimpan.', s1: 'Tentang kamu', fn: 'Nama kamu', fnp: 'Nama yang dikenal penerima', fw: 'Nomor WhatsApp kamu', fwp: '08xx, untuk menerima balasan', s2: 'Untuk siapa', lv: 'Jenis ucapan', lg: 'Bahasa ucapan', nm: 'Nama penerima', nmp: 'Misalnya Daniel', ph: 'Nomor WhatsApp penerima, boleh dikosongkan', php: 'Kosongkan kalau mau pilih chat di WhatsApp', s3: 'Kirim', ls: 'Gaya pesan', lk: 'Link pribadi', msg: 'Pesan undangan, bisa diedit', cq: 'Kartu quote', cn: 'Pilih desainnya, quote-nya acak. Di HP, tombol bagikan membuka pilihan aplikasi, pilih WhatsApp lalu penerimanya.', wa: 'Kirim lewat WhatsApp', cp: 'Salin pesan', cl: 'Salin link', rq: 'Isi nama dan nomor WhatsApp kamu dulu di langkah 1, supaya balasan masuk ke kamu.', rq2: 'Isi nama dan nomor WhatsApp kamu dulu di langkah 1.', cpf: 'Tidak bisa menyalin otomatis. Tekan lama teksnya untuk menyalin.', cpm: 'Pesan sudah disalin.', cpl: 'Link sudah disalin.', me: 'aku', on: 'Nyalakan musik', off: 'Matikan musik', V: ['Umum', 'Pasangan', 'Keluarga'], ST: ['Hangat', 'Singkat', 'Doa'], other: 'EN', otherL: 'English' },
+  en: { go: 'Start making', s: 'A personal greeting generator, sent through WhatsApp.', lead: 'Fill in the three steps below, then send it through WhatsApp. No data is stored.', s1: 'About you', fn: 'Your name', fnp: 'The name the recipient knows you by', fw: 'Your WhatsApp number', fwp: '08xx, to receive replies', s2: 'Who it\u2019s for', lv: 'Greeting type', lg: 'Greeting language', nm: 'Recipient\u2019s name', nmp: 'For example Daniel', ph: 'Recipient\u2019s WhatsApp number, optional', php: 'Leave empty to pick the chat in WhatsApp', s3: 'Send', ls: 'Message style', lk: 'Personal link', msg: 'Invite message, you can edit it', cq: 'Quote card', cn: 'Pick a design, the quote is random. On a phone, the share button opens your apps: pick WhatsApp, then the recipient.', wa: 'Send on WhatsApp', cp: 'Copy message', cl: 'Copy link', rq: 'Fill in your name and WhatsApp number in step 1 first, so replies come to you.', rq2: 'Fill in your name and WhatsApp number in step 1 first.', cpf: 'Couldn\u2019t copy automatically. Long-press the text to copy it.', cpm: 'Message copied.', cpl: 'Link copied.', me: 'me', on: 'Turn music on', off: 'Turn music off', V: ['General', 'Partner', 'Family'], ST: ['Warm', 'Short', 'Prayer'], other: 'ID', otherL: 'Bahasa Indonesia' }
+}[UL];
+document.documentElement.lang = UL;
+[['go', 'go'], ['i_s', 's'], ['i_lead', 'lead'], ['i_s1', 's1'], ['i_fn', 'fn'], ['i_fw', 'fw'], ['i_s2', 's2'], ['lv', 'lv'], ['lg_l', 'lg'], ['i_nm', 'nm'], ['i_ph', 'ph'], ['i_s3', 's3'], ['ls', 'ls'], ['i_lk', 'lk'], ['i_msg', 'msg'], ['i_cq', 'cq'], ['i_cn', 'cn'], ['wa', 'wa'], ['cp', 'cp'], ['cl', 'cl']].forEach(([id, key]) => { const e = $(id); if (e) e.textContent = UI[key]; });
+[['fn', 'fnp'], ['fw', 'fwp'], ['nm', 'nmp'], ['ph', 'php']].forEach(([id, key]) => { $(id).placeholder = UI[key]; });
+const lngB = $('lng'); lngB.textContent = UI.other; lngB.setAttribute('aria-label', UI.otherL);
+lngB.addEventListener('click', () => { const to = UL === 'en' ? 'id' : 'en'; try { localStorage.setItem('mywish.lang', to); } catch (e) {} const u = new URL(location.href); u.searchParams.set('lang', to); location.replace(u.toString()); });
+const V = [['umum', UI.V[0]], ['pasangan', UI.V[1]], ['keluarga', UI.V[2]]];
+const ST = [['hangat', UI.ST[0]], ['singkat', UI.ST[1]], ['doa', UI.ST[2]]];
+const LG = [['id', 'Indonesia'], ['en', 'English']];
+let gl = UL;
 let S = 'Hans';
 const T = {
   umum: {
@@ -165,6 +183,23 @@ const T = {
     doa: n => `Halo, ${n || 'semuanya'}!\n\n*Selamat Tahun Baru 2027.* Tuhan memberkati keluarga kita sepanjang tahun ini.\n\nAda ucapan kecil dari aku, dibuka ya:\n{link}\n\n\u2014 ${S}\n_via_ *MyWish 2027*`
   }
 };
+const TE = {
+  umum: {
+    hangat: n => `Hi, ${n || 'there'}!\n\n*Happy New Year 2027!*\n\nI made a little greeting for you. If there's something you'd like prayer for this year, I'd love to pray for it too.\n\nOpen it on your phone \u2728\n{link}\n\n\u2014 ${S}\n_via_ *MyWish 2027*`,
+    singkat: n => `Hi${n ? ' ' + n : ''}, *happy new year 2027!* Here's a little greeting from me:\n{link}\n\n\u2014 ${S}\n_via_ *MyWish 2027*`,
+    doa: n => `Hi${n ? ', ' + n : ''},\n\n*Happy New Year 2027.* May God bless your steps this year.\n\nI made a little greeting, and I'd love to pray for what you're hoping for. Open it here:\n{link}\n\n\u2014 ${S}\n_via_ *MyWish 2027*`
+  },
+  pasangan: {
+    hangat: n => `Hi, ${n || 'love'} \u{1F90D}\n\n*Happy New Year 2027!*\n\nI have a little letter and one invitation for the two of us. Open it when you're relaxed, okay?\n\n{link}\n\n\u2014 ${S}\n_via_ *MyWish 2027*`,
+    singkat: n => `${n || 'Love'}, there's a little letter for you. Open it when you're relaxed \u{1F90D}\n{link}\n\n_via_ *MyWish 2027*`,
+    doa: n => `Hi, ${n || 'love'} \u{1F90D}\n\n*Happy New Year 2027.* I'm praying God keeps you, and us, all through this year.\n\nI have a little letter and one invitation for the two of us:\n{link}\n\n\u2014 ${S}\n_via_ *MyWish 2027*`
+  },
+  keluarga: {
+    hangat: n => `Hello, ${n || 'everyone'}!\n\n*Happy New Year 2027!*\n\nHere's a greeting for our family. Let's pick one thing we can do together this year.\n\n{link}\n\n\u2014 ${S}\n_via_ *MyWish 2027*`,
+    singkat: n => `*Happy New Year 2027!* A little greeting for our family:\n{link}\n\n\u2014 ${S}\n_via_ *MyWish 2027*`,
+    doa: n => `Hello, ${n || 'everyone'}!\n\n*Happy New Year 2027.* May God bless our family all through this year.\n\nHere's a little greeting from me, open it:\n{link}\n\n\u2014 ${S}\n_via_ *MyWish 2027*`
+  }
+};
 let v = 'umum', s = 'hangat', edited = false;
 const seg = (el, items, get, set) => {
   el.innerHTML = items.map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join('');
@@ -175,26 +210,27 @@ const seg = (el, items, get, set) => {
 const clean = x => x.replace(/[\u0000-\u001f\u007f<>{}*]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
 const phone = x => { let d = x.replace(/\D/g, ''); if (d.startsWith('0')) d = '62' + d.slice(1); else if (d.startsWith('8')) d = '62' + d; return d.length >= 9 ? d : ''; };
 const enc = x => encodeURIComponent(x).replace(/%20/g, '+');
-const link = () => { const n = clean($('nm').value), f = clean($('fn').value).slice(0, 30), w = phone($('fw').value); const q = []; if (n) q.push('to=' + enc(n)); if (f) q.push('from=' + enc(f)); if (w) q.push('wa=' + w); return C.base + '/' + C.paths[v] + '/' + (q.length ? '?' + q.join('&') : ''); };
+const link = () => { const n = clean($('nm').value), f = clean($('fn').value).slice(0, 30), w = phone($('fw').value); const q = []; if (n) q.push('to=' + enc(n)); if (f) q.push('from=' + enc(f)); if (w) q.push('wa=' + w); if (gl === 'en') q.push('lang=en'); return C.base + '/' + C.paths[v] + '/' + (q.length ? '?' + q.join('&') : ''); };
 const okSender = () => clean($('fn').value) && phone($('fw').value);
 function render() {
   document.body.dataset.v = v;
-  S = clean($('fn').value).slice(0, 30) || 'aku';
+  S = clean($('fn').value).slice(0, 30) || UI.me;
   const n = clean($('nm').value), l = link(), ok = okSender();
-  $('rq').textContent = ok ? '' : 'Isi nama dan nomor WhatsApp kamu dulu di langkah 1, supaya balasan masuk ke kamu.';
+  $('rq').textContent = ok ? '' : UI.rq;
   ['wa', 'cp', 'cl'].forEach(id => $(id).setAttribute('aria-disabled', String(!ok)));
   $('lk').textContent = l;
-  if (!edited) $('msg').value = T[v][s](n).replace('{link}', l);
+  if (!edited) $('msg').value = (gl === 'en' ? TE : T)[v][s](n).replace('{link}', l);
   $('wa').href = 'https://wa.me/' + phone($('ph').value) + '?text=' + encodeURIComponent($('msg').value);
 }
 seg($('ver'), V, () => v, k => v = k);
 seg($('sty'), ST, () => s, k => s = k);
+seg($('lg'), LG, () => gl, k => gl = k);
 ['nm', 'fn', 'fw'].forEach(id => $(id).addEventListener('input', () => { edited = false; render(); }));
 $('ph').addEventListener('input', render);
 $('msg').addEventListener('input', () => { edited = true; render(); });
-const copy = async (txt, ok) => { try { await navigator.clipboard.writeText(txt); $('nt').textContent = ok; } catch (e) { $('nt').textContent = 'Tidak bisa menyalin otomatis. Tekan lama teksnya untuk menyalin.'; } };
-$('cp').addEventListener('click', () => copy($('msg').value, 'Pesan sudah disalin.'));
-$('cl').addEventListener('click', () => copy(link(), 'Link sudah disalin.'));
+const copy = async (txt, ok) => { try { await navigator.clipboard.writeText(txt); $('nt').textContent = ok; } catch (e) { $('nt').textContent = UI.cpf; } };
+$('cp').addEventListener('click', () => copy($('msg').value, UI.cpm));
+$('cl').addEventListener('click', () => copy(link(), UI.cpl));
 render();
 // Musik piano lembut buatan sendiri (WebAudio, tanpa file lagu). Akor dan tempo per versi dari MUSIC.
 const Music = (() => {
@@ -243,7 +279,7 @@ const Music = (() => {
 
 const MUS = {bpm: 76, chords: [[36, 60, 64, 67, 72], [31, 59, 62, 67, 71], [33, 60, 64, 69, 72], [29, 60, 65, 69, 72]]};
 let ac = null, muted = false; try { muted = localStorage.getItem('ucapan.mute') === '1'; } catch (e) {}
-const snd = $('snd'), setSnd = () => { snd.querySelector('.w').style.opacity = muted ? 0 : 1; snd.setAttribute('aria-pressed', String(!muted)); snd.setAttribute('aria-label', muted ? 'Nyalakan musik' : 'Matikan musik'); };
+const snd = $('snd'), setSnd = () => { snd.querySelector('.w').style.opacity = muted ? 0 : 1; snd.setAttribute('aria-pressed', String(!muted)); snd.setAttribute('aria-label', muted ? UI.on : UI.off); };
 const musicOn = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } } if (ac.state === 'suspended') ac.resume().catch(() => {}); Music.start(ac, MUS); Music.volume(muted ? 0 : .7); };
 snd.addEventListener('click', () => { muted = !muted; try { localStorage.setItem('ucapan.mute', muted ? '1' : '0'); } catch (e) {} musicOn(); setSnd(); });
 setSnd();
@@ -348,13 +384,14 @@ const MWCard = (() => {
   // UI bersama: pilihan desain (gambar mini), acak quote, ID/EN, simpan, bagikan
   function mount(root, opts) {
     const st = { design: pick(D.length), quote: pick(Q.length), lang: opts.lang || 'id' };
+    const L = opts.lang === 'en' ? { alt: 'MyWish quote card', des: 'Choose a design', d: 'Design ', q: 'Shuffle quote', l: 'Change quote language', sh: 'Share to WhatsApp', dl: 'Save image', no: "This phone can't share images directly. Save the image first, then attach it in WhatsApp." } : { alt: 'Kartu quote MyWish', des: 'Pilih desain', d: 'Desain ', q: 'Acak quote', l: 'Ganti bahasa quote', sh: 'Bagikan ke WhatsApp', dl: 'Simpan gambar', no: 'HP ini belum bisa membagikan gambar langsung. Simpan gambarnya dulu, lalu lampirkan di WhatsApp.' };
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    root.innerHTML = '<img class="mwimg" alt="Kartu quote MyWish"><div class="mwdes" role="group" aria-label="Pilih desain"></div>' +
-      '<div class="mwrow"><button type="button" class="btn mwq">Acak quote</button><button type="button" class="btn mwl" aria-label="Ganti bahasa quote">EN</button></div>' +
-      '<div class="mwrow"><button type="button" class="btn p mwsh">Bagikan ke WhatsApp</button><a class="btn mwdl" download="mywish-2027.png">Simpan gambar</a></div>' +
+    root.innerHTML = '<img class="mwimg" alt="' + L.alt + '"><div class="mwdes" role="group" aria-label="' + L.des + '"></div>' +
+      '<div class="mwrow"><button type="button" class="btn mwq">' + L.q + '</button><button type="button" class="btn mwl" aria-label="' + L.l + '">EN</button></div>' +
+      '<div class="mwrow"><button type="button" class="btn p mwsh">' + L.sh + '</button><a class="btn mwdl" download="mywish-2027.png">' + L.dl + '</a></div>' +
       '<p class="mwnote" aria-live="polite">' + (opts.note || '') + '</p>';
     const $ = s => root.querySelector(s), img = $('.mwimg'), dl = $('.mwdl'), des = $('.mwdes'), note = $('.mwnote');
-    D.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mwsw'; b.title = d.name; b.setAttribute('aria-label', 'Desain ' + d.name); const t = document.createElement('canvas'); t.width = 108; t.height = 192; b.append(t); const sp = document.createElement('span'); sp.textContent = d.name; b.append(sp); try { thumb(t, k); } catch (e) {} b.addEventListener('click', e => { e.stopPropagation(); st.design = k; go(); }); des.append(b); });
+    D.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mwsw'; b.title = d.name; b.setAttribute('aria-label', L.d + d.name); const t = document.createElement('canvas'); t.width = 108; t.height = 192; b.append(t); const sp = document.createElement('span'); sp.textContent = d.name; b.append(sp); try { thumb(t, k); } catch (e) {} b.addEventListener('click', e => { e.stopPropagation(); st.design = k; go(); }); des.append(b); });
     let blob = null;
     async function render() {
       des.querySelectorAll('.mwsw').forEach((b, k) => b.setAttribute('aria-pressed', String(k === st.design)));
@@ -371,7 +408,7 @@ const MWCard = (() => {
       e.stopPropagation(); if (opts.before && !opts.before()) return; await go();
       const t = opts.shareText ? opts.shareText(text(st)) : text(st);
       try { const f = blob && new File([blob], 'mywish-2027.png', { type: 'image/png' }); if (f && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: t }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
-      note.textContent = st.lang === 'en' ? "This phone can't share images directly. Save the image first, then attach it in WhatsApp." : 'HP ini belum bisa membagikan gambar langsung. Simpan gambarnya dulu, lalu lampirkan di WhatsApp.';
+      note.textContent = L.no;
       try { dl.click(); } catch (err) {}
       window.open(opts.waHref ? opts.waHref() : 'https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
     });
@@ -383,8 +420,9 @@ const MWCard = (() => {
 
 // kartu quote: desain dipilih, quote acak, dibuat di HP pengirim (tidak dikirim ke server)
 const card = MWCard.mount($('mwc'), {
+  lang: UL,
   extra: () => ({ to: clean($('nm').value), from: clean($('fn').value).slice(0, 30) }),
-  before: () => { if (okSender()) return true; $('nt').textContent = 'Isi nama dan nomor WhatsApp kamu dulu di langkah 1.'; return false; },
+  before: () => { if (okSender()) return true; $('nt').textContent = UI.rq2; return false; },
   shareText: () => $('msg').value, waHref: () => $('wa').href
 });
 ['nm', 'fn'].forEach(id => $(id).addEventListener('input', card.redraw));

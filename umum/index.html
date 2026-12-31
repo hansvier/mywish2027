@@ -43,7 +43,7 @@ main>.scene{margin:auto}
 .done .ink,.done .rise{animation:none;opacity:1;transform:none}
 #top{position:fixed;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 6px 0;display:flex;justify-content:space-between;align-items:center;z-index:6;pointer-events:none}
 #top>*{pointer-events:auto}
-#bar{position:absolute;left:64px;right:64px;top:calc(31px + env(safe-area-inset-top));display:flex;gap:4px;pointer-events:none}
+#bar{position:absolute;left:112px;right:112px;top:calc(31px + env(safe-area-inset-top));display:flex;gap:4px;pointer-events:none}
 #bar i{flex:1;height:2px;border-radius:2px;background:var(--line);transition:background .8s}
 #bar i.on{background:var(--acc)}
 .ic{width:48px;height:48px;border:0;background:transparent;color:var(--mut);display:grid;place-items:center;cursor:pointer;border-radius:50%;transition:color .3s}
@@ -126,6 +126,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 #sheet h2{font:700 18px "Plus Jakarta Sans",sans-serif;margin:4px 0 2px;letter-spacing:-.01em}
 #sheet .x{position:absolute;right:10px;top:8px}
 #sheet .pan{position:relative}
+.lng{font:700 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.06em}
+#top .rt{display:flex;align-items:center}
 </style>
 </head>
 <body>
@@ -135,7 +137,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <div id="top">
   <button class="ic" id="back" type="button" aria-label="Kembali" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div id="bar" aria-hidden="true"></div>
+<div class="rt">
+  <button class="ic lng" id="lng" type="button" aria-label="English">EN</button>
   <button class="ic" id="snd" type="button" aria-label="Suara"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+  </div>
 </div>
 <div id="hint"></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shh" aria-hidden="true"><div class="pan">
@@ -145,9 +150,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </div></div>
 <a class="credit" href="https://github.com/hansvier" target="_blank" rel="noopener">Made with love &amp; grace by <b>reiv</b> <span aria-hidden="true">&middot;</span> 2026</a>
 <script id="story" type="application/json">{"defaultName": "kamu", "palette": ["#e9cf9a", "#d6b276", "#f3eee6", "#c99a5b"], "scenes": [{"type": "envelope", "title": "Untuk *{nama}*", "sub": "Jawabanmu hanya dibuka di WhatsApp kalau kamu mengetuk tombol balas di akhir. Pertanyaan boleh dilewati.", "hint": "Ketuk untuk mulai"}, {"type": "question", "id": "syukur", "q": "2026 hampir selesai. Dari semua yang terjadi, apa yang paling kamu *syukuri*?", "max": 3, "options": ["Kesehatan", "Keluarga", "Teman yang selalu ada", "Kesempatan baru", "Hal kecil sehari-hari", "Bisa melewati masa sulit", "Tulis sendiri…"]}, {"type": "question", "id": "doa", "q": "Kalau boleh, apa yang bisa aku *doakan* untukmu di tahun 2027?", "max": 3, "options": ["Kesehatan", "Keluarga", "Pekerjaan", "Pendidikan", "Keuangan", "Ketenangan hati", "Pasangan hidup", "Pertumbuhan iman", "Arah hidup", "Kekuatan menghadapi masalah", "Cukup aku dan Tuhan yang tahu", "Tulis sendiri…"]}, {"type": "question", "id": "waktu", "q": "Apa satu hal yang ingin kamu beri *lebih banyak waktu* tahun depan?", "max": 1, "options": ["Beristirahat", "Berkumpul dengan keluarga", "Belajar hal baru", "Menekuni hobi", "Berdoa", "Merawat diri", "Tulis sendiri…"]}, {"type": "prayers", "from": "doa"}, {"type": "countdown", "before": [], "after": []}, {"type": "final", "title": "Selamat Tahun Baru *2027*", "lines": ["Semoga ada banyak hari yang rasanya ringan untuk kamu jalani."], "sign": "justreiv"}], "motif": "city", "lanterns": true, "lanternsFrom": 4, "glow": "rgba(255,170,100,.38)", "reply": {"head": "Makasih untuk ucapan dan doanya, {dari}.", "lines": [["syukur", "Aku bersyukur atas {x}."], ["doa", "Tolong doakan aku soal {x}."], ["waktu", "Aku ingin punya lebih banyak waktu untuk {x}."]]}, "prayers": {"Kesehatan": "Semoga Tuhan menjaga kesehatanmu dan memberi waktu yang cukup untuk beristirahat.", "Keluarga": "Semoga Tuhan menjaga keluargamu dan memberi kalian lebih banyak waktu bersama.", "Pekerjaan": "Semoga Tuhan membuka kesempatan kerja yang baik dan memberkati usahamu.", "Pendidikan": "Semoga Tuhan memberimu semangat belajar, terutama saat hasilnya belum terlihat.", "Keuangan": "Semoga Tuhan mencukupkan kebutuhanmu dan membantumu mengatur apa yang ada.", "Ketenangan hati": "Semoga Tuhan menenangkan hatimu saat banyak hal terasa di luar kendalimu.", "Pasangan hidup": "Semoga Tuhan menuntunmu mengenal seseorang yang bisa saling menghargai dan bertumbuh bersamamu.", "Pertumbuhan iman": "Semoga kamu semakin mengenal Tuhan lewat hal-hal sederhana setiap hari.", "Arah hidup": "Semoga Tuhan memberimu hikmat untuk memilih langkah berikutnya.", "Kekuatan menghadapi masalah": "Semoga Tuhan menguatkanmu dan menghadirkan orang yang bisa kamu andalkan.", "Cukup aku dan Tuhan yang tahu": "Semoga Tuhan menjawab doa yang kamu simpan dalam hati, pada waktu yang tepat."}, "silent": "Cukup aku dan Tuhan yang tahu", "write": "Tulis sendiri…", "wa": "6289653593933", "senderDefault": "Hans", "music": {"bpm": 76, "chords": [[36, 60, 64, 67, 72], [31, 59, 62, 67, 71], [33, 60, 64, 69, 72], [29, 60, 65, 69, 72]]}}</script>
+<script id="story_en" type="application/json">{"defaultName": "you", "palette": ["#e9cf9a", "#d6b276", "#f3eee6", "#c99a5b"], "scenes": [{"type": "envelope", "title": "For *{nama}*", "sub": "Your answers only open in WhatsApp if you tap the reply button at the end. You can skip any question.", "hint": "Tap to begin"}, {"type": "question", "id": "syukur", "q": "2026 is almost over. Of everything that happened, what are you most *grateful* for?", "max": 3, "options": ["Health", "Family", "Friends who are always there", "New opportunities", "Small everyday things", "Getting through hard times", "Write your own…"]}, {"type": "question", "id": "doa", "q": "If you'd let me, what can I *pray* for you in 2027?", "max": 3, "options": ["Health", "Family", "Work", "Studies", "Finances", "Peace of mind", "A life partner", "Growing in faith", "Direction in life", "Strength to face problems", "Just between me and God", "Write your own…"]}, {"type": "question", "id": "waktu", "q": "What's one thing you want to give *more time* to next year?", "max": 1, "options": ["Resting", "Being with family", "Learning something new", "Pursuing a hobby", "Praying", "Taking care of myself", "Write your own…"]}, {"type": "prayers", "from": "doa"}, {"type": "countdown", "before": [], "after": []}, {"type": "final", "title": "Happy New Year *2027*", "lines": ["May you have many days that feel light to walk through."], "sign": "justreiv"}], "motif": "city", "lanterns": true, "lanternsFrom": 4, "glow": "rgba(255,170,100,.38)", "reply": {"head": "Thank you for the wishes and prayers, {dari}.", "lines": [["syukur", "I'm grateful for {x}."], ["doa", "Please pray for me about {x}."], ["waktu", "I want more time for {x}."]]}, "prayers": {"Health": "May God keep you healthy and give you enough time to rest.", "Family": "May God watch over your family and give you more time together.", "Work": "May God open good opportunities at work and bless your efforts.", "Studies": "May God give you the drive to keep learning, especially when the results don't show yet.", "Finances": "May God provide for your needs and help you manage what you have.", "Peace of mind": "May God calm your heart when so much feels out of your control.", "A life partner": "May God lead you to someone who respects you and grows with you.", "Growing in faith": "May you come to know God more through simple things every day.", "Direction in life": "May God give you wisdom to choose your next step.", "Strength to face problems": "May God strengthen you and bring people you can rely on.", "Just between me and God": "May God answer the prayer you keep in your heart, at the right time."}, "silent": "Just between me and God", "write": "Write your own…", "wa": "6289653593933", "senderDefault": "Hans", "music": {"bpm": 76, "chords": [[36, 60, 64, 67, 72], [31, 59, 62, 67, 71], [33, 60, 64, 69, 72], [29, 60, 65, 69, 72]]}, "title": "A little message for you"}</script>
 <script>
 {
-const S = JSON.parse(document.getElementById('story').textContent);
+let LANG = 'id';
+try { const p = new URLSearchParams(location.search).get('lang'); LANG = p === 'en' || p === 'id' ? p : (localStorage.getItem('mywish.lang') === 'en' ? 'en' : 'id'); } catch (e) {}
+const S = JSON.parse(document.getElementById(LANG === 'en' && document.getElementById('story_en') ? 'story_en' : 'story').textContent);
+const U = ({
+  id: { kick: 'TAHUN BARU 2027', start: 'Ketuk untuk mulai', cont: 'Ketuk untuk lanjut', one: 'Pilih satu', stars: 'Ketuk semua bintangnya', star: 'Bintang ', welcome: 'Selamat datang, 2027', toward: 'Menuju 00.00 WIB', units: ['jam', 'menit', 'detik'], next: 'Lanjut', skip: 'Lewati', fw: 'Ketuk layar untuk kembang api', q: (a, b) => 'PERTANYAAN ' + a + ' DARI ' + b, max: n => 'Pilih maksimal ' + n, here: 'Tulis di sini', own: 'Jawaban sendiri', date: 'Tanggal kencan di 2027', reply: 'Balas lewat WhatsApp', fire: 'Kembang api', again: 'Ulang dari awal', card: 'Ambil kartu quote', back: 'Kembali', son: 'Nyalakan suara', soff: 'Matikan suara', close: 'Tutup', sh: 'Kartu quote untukmu', ss: 'Pilih desainnya, quote-nya bisa diacak.', tag: 'Jangan lupa tag <b>@hansvierz</b> kalau kamu posting di Instagram.', make: 'Bikin ucapanmu sendiri: ', from: 'Dari ', loc: 'id-ID', other: 'EN', otherLabel: 'English' },
+  en: { kick: 'NEW YEAR 2027', start: 'Tap to begin', cont: 'Tap to continue', one: 'Pick one', stars: 'Tap all the stars', star: 'Star ', welcome: 'Welcome, 2027', toward: 'Counting down to 00:00 WIB', units: ['hours', 'minutes', 'seconds'], next: 'Next', skip: 'Skip', fw: 'Tap the screen for fireworks', q: (a, b) => 'QUESTION ' + a + ' OF ' + b, max: n => 'Pick up to ' + n, here: 'Write here', own: 'Your own answer', date: 'Date in 2027', reply: 'Reply on WhatsApp', fire: 'Fireworks', again: 'Start over', card: 'Get a quote card', back: 'Back', son: 'Turn sound on', soff: 'Turn sound off', close: 'Close', sh: 'A quote card for you', ss: 'Pick a design and shuffle the quote.', tag: 'Don\u2019t forget to tag <b>@hansvierz</b> if you post it on Instagram.', make: 'Make your own: ', from: 'From ', loc: 'en-GB', other: 'ID', otherLabel: 'Bahasa Indonesia' }
+})[LANG];
+document.documentElement.lang = LANG;
+if (LANG === 'en' && S.title) document.title = S.title;
+
 const $ = id => document.getElementById(id);
 const stage = $('stage'), hint = $('hint'), bar = $('bar'), back = $('back'), snd = $('snd');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -181,7 +196,7 @@ function replyText() {
   // pesan balasan rapi untuk WhatsApp: *tebal* untuk label, poin untuk tiap pilihan
   const safe = s => s.replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim();
   const L = ['*MyWish 2027*'];
-  if (name && name !== S.defaultName) L.push('Dari ' + safe(name));
+  if (name && name !== S.defaultName) L.push(U.from + safe(name));
   L.push('', S.reply.head.split('{dari}').join(dari));
   S.reply.lines.forEach(([id, tpl]) => {
     let items;
@@ -195,7 +210,7 @@ function replyText() {
   L.push('', '_via_ *MyWish 2027*');
   return L.join('\n');
 }
-function fmtDate(v) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return ''; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); try { return d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return v; } }
+function fmtDate(v) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return ''; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); try { return d.toLocaleDateString(U.loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return v; } }
 const waLink = () => 'https://wa.me/' + waTo + '?text=' + encodeURIComponent(replyText());
 const shown = sc => {
   if (sc.type === 'date') { const k = picked(sc.when); return k.length > 0 && !k.some(o => sc.unless.includes(o)); }
@@ -221,13 +236,16 @@ function lines(box, arr, cls, start, tag) {
 
 
 bar.innerHTML = S.scenes.map(() => '<i></i>').join('');
+back.setAttribute('aria-label', U.back); $('shx').setAttribute('aria-label', U.close); $('shh').textContent = U.sh; $('shh').nextElementSibling.textContent = U.ss;
+const lng = $('lng'); lng.textContent = U.other; lng.setAttribute('aria-label', U.otherLabel); lng.lang = LANG === 'en' ? 'id' : 'en';
+lng.addEventListener('click', e => { e.stopPropagation(); const to = LANG === 'en' ? 'id' : 'en'; try { localStorage.setItem('mywish.lang', to); } catch (x) {} const u = new URL(location.href); u.searchParams.set('lang', to); location.replace(u.toString()); });
 
 let W = innerWidth, H = innerHeight;
 addEventListener('resize', () => { W = innerWidth; H = innerHeight; });
 const rnd = (a, b) => a + Math.random() * (b - a);
 let ac = null, muted = false;
 try { muted = localStorage.getItem('ucapan.mute') === '1'; } catch (e) {}
-const setSnd = () => { snd.querySelector('.w').style.opacity = muted ? 0 : 1; snd.setAttribute('aria-pressed', String(!muted)); snd.setAttribute('aria-label', muted ? 'Nyalakan suara' : 'Matikan suara'); };
+const setSnd = () => { snd.querySelector('.w').style.opacity = muted ? 0 : 1; snd.setAttribute('aria-pressed', String(!muted)); snd.setAttribute('aria-label', muted ? U.son : U.soff); };
 setSnd();
 function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume().catch(() => {}); }
 function boom() {
@@ -303,7 +321,7 @@ function go(n) {
   while (n > 0 && n < N - 1 && !shown(S.scenes[n])) n += dir;
   stopAll(); i = n; ready = false; hint.classList.remove('on');
   [...bar.children].forEach((b, k) => b.classList.toggle('on', k <= i));
-  back.hidden = i === 0;
+  lng.hidden = i !== 0; back.hidden = i === 0;
   if (ac && S.music) Music.volume(muted ? 0 : MVOL * (.7 + .3 * i / (N - 1)));
   window.FXstate = { p: i / (N - 1), i }; if (window.FX3) window.FX3.progress(i / (N - 1), i);
   const old = stage.firstElementChild;
@@ -322,10 +340,10 @@ const R = {
       const b = mk('div', 'ball' + (k ? ' b2' : '')); b.style.animationDelay = (.15 + k * .2) + 's,' + (1.5 + k * .3) + 's'; w.append(b); hero.append(w);
     });
     box.append(hero);
-    const kk = mk('p', 'kicker rise'); kk.textContent = 'TAHUN BARU 2027'; kk.style.animationDelay = '.5s'; box.append(kk);
+    const kk = mk('p', 'kicker rise'); kk.textContent = U.kick; kk.style.animationDelay = '.5s'; box.append(kk);
     let d = lines(box, [sc.title], 'serif big', .7, 'h1');
     lines(box, [sc.sub], 'sub', d - .1);
-    const go = mk('button', 'btn p open rise'); go.type = 'button'; go.textContent = sc.hint || 'Ketuk untuk mulai'; go.style.animationDelay = (d + .2) + 's';
+    const go = mk('button', 'btn p open rise'); go.type = 'button'; go.textContent = sc.hint || U.start; go.style.animationDelay = (d + .2) + 's';
     box.append(go);
     hint.textContent = '';
     setReady(d * 1000 + 300, false);
@@ -340,7 +358,7 @@ const R = {
   },
   text(sc, box) {
     const d = lines(box, sc.lines, 'serif big');
-    hint.textContent = 'Ketuk untuk lanjut';
+    hint.textContent = U.cont;
     setReady(d * 1000);
     box.onTap = () => { if (ready) next(); else { finish(box); stopAll(); ready = true; hint.classList.add('on'); } };
   },
@@ -357,7 +375,7 @@ const R = {
       wrap.append(b);
     });
     box.append(wrap);
-    hint.textContent = 'Pilih satu';
+    hint.textContent = U.one;
     setReady(d * 1000 + 400);
     box.onTap = () => finish(box);
   },
@@ -372,7 +390,7 @@ const R = {
     const cap = mk('div', 'cap'); const lit = new Set();
     const say = t => { cap.textContent = ''; cap.append(line('p', 'serif big cap', t, 0)); };
     pts.forEach((p, k) => {
-      const b = mk('button', 'star'); b.type = 'button'; b.style.left = p[0] + '%'; b.style.top = p[1] + '%'; b.setAttribute('aria-label', 'Bintang ' + (k + 1));
+      const b = mk('button', 'star'); b.type = 'button'; b.style.left = p[0] + '%'; b.style.top = p[1] + '%'; b.setAttribute('aria-label', U.star + (k + 1));
       b.addEventListener('click', e => {
         e.stopPropagation(); if (lit.has(k)) return; audio(); bell([523.25, 587.33, 659.25, 783.99, 880, 1046.5][lit.size % 6]);
         b.classList.add('lit'); lit.add(k);
@@ -391,18 +409,18 @@ const R = {
       sky.append(b);
     });
     box.append(sky, cap);
-    hint.textContent = 'Ketuk semua bintangnya';
+    hint.textContent = U.stars;
     later(() => hint.classList.add('on'), d * 1000);
     box.onTap = () => { if (ready) next(); };
   },
   countdown(sc, box) {
     const passed = () => Date.now() >= NEWYEAR;
     const arr = passed() ? sc.after : sc.before;
-    const lab = mk('p', 'label rise'); lab.textContent = passed() ? 'Selamat datang, 2027' : 'Menuju 00.00 WIB'; lab.style.animationDelay = '.2s'; box.append(lab);
+    const lab = mk('p', 'label rise'); lab.textContent = passed() ? U.welcome : U.toward; lab.style.animationDelay = '.2s'; box.append(lab);
     const d = arr.length ? lines(box, arr, 'serif big', .6) : 1.1;
     const wrap = mk('div', 'rise'); wrap.style.animationDelay = (d - .4) + 's';
     if (!passed()) {
-      wrap.innerHTML = '<div class="clock">' + ['jam', 'menit', 'detik'].map(u => '<div><b>00</b><span>' + u + '</span></div>').join('') + '</div>';
+      wrap.innerHTML = '<div class="clock">' + U.units.map(u => '<div><b>00</b><span>' + u + '</span></div>').join('') + '</div>';
       const bs = wrap.querySelectorAll('b'); let was = false;
       const upd = () => {
         const s = Math.floor(Math.max(0, NEWYEAR - Date.now()) / 1000), v = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60];
@@ -411,21 +429,21 @@ const R = {
       };
       upd(); tick = setInterval(upd, 1000);
     } else { const y = mk('div', 'year'); y.textContent = '2027'; wrap.append(y); for (let k = 0; k < 5; k++) later(() => firework(), 600 + k * 650); }
-    const b = mk('button', 'btn p'); b.type = 'button'; b.textContent = sc.button || 'Lanjut'; b.style.marginTop = '24px';
+    const b = mk('button', 'btn p'); b.type = 'button'; b.textContent = sc.button || U.next; b.style.marginTop = '24px';
     b.addEventListener('click', e => { e.stopPropagation(); next(); });
     wrap.append(mk('br'), b); box.append(wrap);
-    hint.textContent = 'Ketuk layar untuk kembang api';
+    hint.textContent = U.fw;
     later(() => hint.classList.add('on'), d * 1000);
     box.onTap = (x, y) => { audio(); firework(x, Math.min(y, H * .45)); };
   },
   question(sc, box) {
     const a = ans[sc.id] || (ans[sc.id] = { sel: new Set(), text: '' });
     const qs = S.scenes.filter(s => s.type === 'question'), qi = qs.indexOf(sc) + 1;
-    const kq = mk('p', 'kicker rise'); kq.textContent = 'PERTANYAAN ' + qi + ' DARI ' + qs.length; kq.style.animationDelay = '.05s'; box.append(kq);
+    const kq = mk('p', 'kicker rise'); kq.textContent = U.q(qi, qs.length); kq.style.animationDelay = '.05s'; box.append(kq);
     box.append(line('h2', 'serif q', sc.q, .2));
     const d = .7;
-    const lim = mk('p', 'lim rise'); lim.textContent = sc.max === 1 ? 'Pilih satu' : 'Pilih maksimal ' + sc.max; lim.style.animationDelay = (d - .3) + 's'; box.append(lim);
-    const wrap = mk('div', 'chips'); const own = mk('input', 'own rise'); own.type = 'text'; own.maxLength = 80; own.placeholder = 'Tulis di sini'; own.value = a.text; own.setAttribute('aria-label', 'Jawaban sendiri');
+    const lim = mk('p', 'lim rise'); lim.textContent = sc.max === 1 ? U.one : U.max(sc.max); lim.style.animationDelay = (d - .3) + 's'; box.append(lim);
+    const wrap = mk('div', 'chips'); const own = mk('input', 'own rise'); own.type = 'text'; own.maxLength = 80; own.placeholder = U.here; own.value = a.text; own.setAttribute('aria-label', U.own);
     own.addEventListener('input', () => { a.text = own.value; });
     own.addEventListener('click', e => e.stopPropagation());
     own.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); own.blur(); } });
@@ -445,7 +463,7 @@ const R = {
     });
     box.append(wrap, own);
     const acts = mk('div', 'acts rise'); acts.style.animationDelay = (d + sc.options.length * .035 + .15).toFixed(2) + 's';
-    const sk = mk('button', 'btn q2'), nx = mk('button', 'btn p'); sk.type = nx.type = 'button'; sk.textContent = 'Lewati'; nx.textContent = 'Lanjut';
+    const sk = mk('button', 'btn q2'), nx = mk('button', 'btn p'); sk.type = nx.type = 'button'; sk.textContent = U.skip; nx.textContent = U.next;
     sk.addEventListener('click', e => { e.stopPropagation(); a.sel.clear(); a.text = ''; next(); });
     nx.addEventListener('click', e => { e.stopPropagation(); next(); });
     acts.append(sk, nx); box.append(acts);
@@ -455,18 +473,18 @@ const R = {
   prayers(sc, box) {
     let d = .3;
     picked(sc.from).filter(o => S.prayers[o]).forEach(o => { box.append(line('p', 'serif pray', S.prayers[o], d)); d += .7; });
-    hint.textContent = 'Ketuk untuk lanjut';
+    hint.textContent = U.cont;
     setReady(d * 1000 + 500);
     box.onTap = () => { if (ready) next(); else { finish(box); stopAll(); ready = true; hint.classList.add('on'); } };
   },
   date(sc, box) {
     const a = ans[sc.id] || (ans[sc.id] = { sel: new Set(), text: '' });
     box.append(line('h2', 'serif q', sc.q, .2));
-    const inp = mk('input', 'datein rise'); inp.type = 'date'; inp.min = '2027-01-01'; inp.max = '2027-12-31'; inp.value = a.text; inp.style.animationDelay = '.6s'; inp.setAttribute('aria-label', 'Tanggal kencan di 2027');
+    const inp = mk('input', 'datein rise'); inp.type = 'date'; inp.min = '2027-01-01'; inp.max = '2027-12-31'; inp.value = a.text; inp.style.animationDelay = '.6s'; inp.setAttribute('aria-label', U.date);
     inp.addEventListener('change', () => { a.text = inp.value >= '2027-01-01' && inp.value <= '2027-12-31' ? inp.value : ''; });
     inp.addEventListener('click', e => e.stopPropagation());
     const acts = mk('div', 'acts rise'); acts.style.animationDelay = '.8s';
-    const sk = mk('button', 'btn q2'), nx = mk('button', 'btn p'); sk.type = nx.type = 'button'; sk.textContent = 'Lewati'; nx.textContent = 'Lanjut';
+    const sk = mk('button', 'btn q2'), nx = mk('button', 'btn p'); sk.type = nx.type = 'button'; sk.textContent = U.skip; nx.textContent = U.next;
     sk.addEventListener('click', e => { e.stopPropagation(); a.text = ''; next(); });
     nx.addEventListener('click', e => { e.stopPropagation(); next(); });
     acts.append(sk, nx); box.append(inp, acts);
@@ -480,13 +498,13 @@ const R = {
     const sg = mk('p', 'sign rise'); sg.textContent = guest ? from : fill(sc.sign); sg.style.animationDelay = (d - .4) + 's'; box.append(sg);
     const wa = mk('a', 'wa rise'); wa.href = waLink(); wa.target = '_blank'; wa.rel = 'noopener'; wa.style.animationDelay = (d + .1) + 's';
     wa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
-    wa.append('Balas lewat WhatsApp');
+    wa.append(U.reply);
     wa.addEventListener('click', e => { e.stopPropagation(); wa.href = waLink(); });
     const row = mk('div', 'rise'); row.style.animationDelay = (d + .4) + 's';
-    const f = mk('button', 'btn q2'), z = mk('button', 'btn q2'); f.type = z.type = 'button'; f.textContent = 'Kembang api'; z.textContent = 'Ulang dari awal';
+    const f = mk('button', 'btn q2'), z = mk('button', 'btn q2'); f.type = z.type = 'button'; f.textContent = U.fire; z.textContent = U.again;
     f.addEventListener('click', e => { e.stopPropagation(); audio(); for (let k = 0; k < 5; k++) later(() => firework(), k * 380); });
     z.addEventListener('click', e => { e.stopPropagation(); go(0); });
-    const kc = mk('button', 'btn'); kc.type = 'button'; kc.textContent = 'Ambil kartu quote';
+    const kc = mk('button', 'btn'); kc.type = 'button'; kc.textContent = U.card;
     kc.addEventListener('click', e => { e.stopPropagation(); openSheet(); });
     row.append(f, z); box.append(wa, mk('br'), kc, row);
     for (let k = 0; k < 4; k++) later(() => firework(), 900 + k * 700);
@@ -607,13 +625,14 @@ const MWCard = (() => {
   // UI bersama: pilihan desain (gambar mini), acak quote, ID/EN, simpan, bagikan
   function mount(root, opts) {
     const st = { design: pick(D.length), quote: pick(Q.length), lang: opts.lang || 'id' };
+    const L = opts.lang === 'en' ? { alt: 'MyWish quote card', des: 'Choose a design', d: 'Design ', q: 'Shuffle quote', l: 'Change quote language', sh: 'Share to WhatsApp', dl: 'Save image', no: "This phone can't share images directly. Save the image first, then attach it in WhatsApp." } : { alt: 'Kartu quote MyWish', des: 'Pilih desain', d: 'Desain ', q: 'Acak quote', l: 'Ganti bahasa quote', sh: 'Bagikan ke WhatsApp', dl: 'Simpan gambar', no: 'HP ini belum bisa membagikan gambar langsung. Simpan gambarnya dulu, lalu lampirkan di WhatsApp.' };
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    root.innerHTML = '<img class="mwimg" alt="Kartu quote MyWish"><div class="mwdes" role="group" aria-label="Pilih desain"></div>' +
-      '<div class="mwrow"><button type="button" class="btn mwq">Acak quote</button><button type="button" class="btn mwl" aria-label="Ganti bahasa quote">EN</button></div>' +
-      '<div class="mwrow"><button type="button" class="btn p mwsh">Bagikan ke WhatsApp</button><a class="btn mwdl" download="mywish-2027.png">Simpan gambar</a></div>' +
+    root.innerHTML = '<img class="mwimg" alt="' + L.alt + '"><div class="mwdes" role="group" aria-label="' + L.des + '"></div>' +
+      '<div class="mwrow"><button type="button" class="btn mwq">' + L.q + '</button><button type="button" class="btn mwl" aria-label="' + L.l + '">EN</button></div>' +
+      '<div class="mwrow"><button type="button" class="btn p mwsh">' + L.sh + '</button><a class="btn mwdl" download="mywish-2027.png">' + L.dl + '</a></div>' +
       '<p class="mwnote" aria-live="polite">' + (opts.note || '') + '</p>';
     const $ = s => root.querySelector(s), img = $('.mwimg'), dl = $('.mwdl'), des = $('.mwdes'), note = $('.mwnote');
-    D.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mwsw'; b.title = d.name; b.setAttribute('aria-label', 'Desain ' + d.name); const t = document.createElement('canvas'); t.width = 108; t.height = 192; b.append(t); const sp = document.createElement('span'); sp.textContent = d.name; b.append(sp); try { thumb(t, k); } catch (e) {} b.addEventListener('click', e => { e.stopPropagation(); st.design = k; go(); }); des.append(b); });
+    D.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mwsw'; b.title = d.name; b.setAttribute('aria-label', L.d + d.name); const t = document.createElement('canvas'); t.width = 108; t.height = 192; b.append(t); const sp = document.createElement('span'); sp.textContent = d.name; b.append(sp); try { thumb(t, k); } catch (e) {} b.addEventListener('click', e => { e.stopPropagation(); st.design = k; go(); }); des.append(b); });
     let blob = null;
     async function render() {
       des.querySelectorAll('.mwsw').forEach((b, k) => b.setAttribute('aria-pressed', String(k === st.design)));
@@ -630,7 +649,7 @@ const MWCard = (() => {
       e.stopPropagation(); if (opts.before && !opts.before()) return; await go();
       const t = opts.shareText ? opts.shareText(text(st)) : text(st);
       try { const f = blob && new File([blob], 'mywish-2027.png', { type: 'image/png' }); if (f && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: t }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
-      note.textContent = st.lang === 'en' ? "This phone can't share images directly. Save the image first, then attach it in WhatsApp." : 'HP ini belum bisa membagikan gambar langsung. Simpan gambarnya dulu, lalu lampirkan di WhatsApp.';
+      note.textContent = L.no;
       try { dl.click(); } catch (err) {}
       window.open(opts.waHref ? opts.waHref() : 'https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
     });
@@ -642,7 +661,7 @@ const MWCard = (() => {
 
 const sheet = $('sheet'); let mw = null, lastFocus = null;
 function openSheet() {
-  if (!mw) mw = MWCard.mount($('mwc'), { note: 'Jangan lupa tag <b>@hansvierz</b> kalau kamu posting di Instagram.', shareText: q => q + '\n\nBikin ucapanmu sendiri: https://hansvier.github.io/mywish2027' });
+  if (!mw) mw = MWCard.mount($('mwc'), { lang: LANG, note: U.tag, shareText: q => q + '\n\n' + U.make + 'https://hansvier.github.io/mywish2027' });
   lastFocus = document.activeElement; sheet.classList.add('on'); sheet.setAttribute('aria-hidden', 'false'); setTimeout(() => $('shx').focus(), 50);
 }
 function closeSheet() { sheet.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true'); if (lastFocus) lastFocus.focus(); }
