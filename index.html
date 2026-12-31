@@ -72,6 +72,16 @@ body.in .wrap{opacity:1;transform:none}
 .cardrow .btn{flex:1 1 0;justify-content:center}
 button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .credit{letter-spacing:.08em}.credit b{font-weight:800;color:var(--ink);letter-spacing:.04em}
+.mwimg{display:block;width:min(260px,62vw);aspect-ratio:9/16;margin:6px auto 0;border-radius:18px;border:1px solid var(--line);background:var(--card);object-fit:cover;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
+.mwdes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px auto 0;max-width:24rem}
+.mwsw{position:relative;width:52px;height:68px;border-radius:12px;border:1px solid var(--line);cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .2s,box-shadow .2s}
+.mwsw i{width:14px;height:14px;border-radius:50%;display:block}
+.mwsw span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:500 10px "Plus Jakarta Sans",sans-serif;color:var(--mut);white-space:nowrap}
+.mwsw[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);transform:translateY(-2px)}
+.mwrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.mwdes+.mwrow{margin-top:30px}
+.mwrow .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.mwnote{font-size:13px;color:var(--mut);margin:12px auto 0;max-width:22rem;text-align:center;text-wrap:balance}
 </style>
 </head>
 <body data-v="umum">
@@ -116,13 +126,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
       <textarea id="msg"></textarea>
     </div>
     <div class="card">
-      <span class="lab">Kartu ucapan</span>
-      <img class="cardimg" id="cimg" alt="Pratinjau kartu ucapan">
-      <div class="cardrow">
-        <button class="btn p" id="share" type="button">Bagikan kartu + pesan</button>
-        <a class="btn" id="dl" download="mywish-2027.png">Simpan gambar</a>
-      </div>
-      <p class="note">Di HP, tombol bagikan membuka pilihan aplikasi. Pilih WhatsApp lalu pilih penerimanya.</p>
+      <span class="lab">Kartu quote</span>
+      <p class="note">Pilih desainnya, quote-nya acak. Di HP, tombol bagikan membuka pilihan aplikasi, pilih WhatsApp lalu penerimanya.</p>
+      <div id="mwc"></div>
     </div>
     <p class="req" id="rq" aria-live="polite"></p>
     <div class="row">
@@ -176,7 +182,7 @@ function render() {
   S = clean($('fn').value).slice(0, 30) || 'aku';
   const n = clean($('nm').value), l = link(), ok = okSender();
   $('rq').textContent = ok ? '' : 'Isi nama dan nomor WhatsApp kamu dulu di langkah 1, supaya balasan masuk ke kamu.';
-  ['wa', 'cp', 'cl', 'share', 'dl'].forEach(id => $(id).setAttribute('aria-disabled', String(!ok)));
+  ['wa', 'cp', 'cl'].forEach(id => $(id).setAttribute('aria-disabled', String(!ok)));
   $('lk').textContent = l;
   if (!edited) $('msg').value = T[v][s](n).replace('{link}', l);
   $('wa').href = 'https://wa.me/' + phone($('ph').value) + '?text=' + encodeURIComponent($('msg').value);
@@ -242,65 +248,109 @@ const musicOn = () => { if (!ac) { try { ac = new (window.AudioContext || window
 snd.addEventListener('click', () => { muted = !muted; try { localStorage.setItem('ucapan.mute', muted ? '1' : '0'); } catch (e) {} musicOn(); setSnd(); });
 setSnd();
 
-// kartu ucapan bergambar, dibuat di HP pengirim (tidak dikirim ke server)
-const CARD = {
-  umum: { bg: '#0c0b0a', acc: '#d6b276', line: 'Semoga ada banyak hari yang rasanya ringan untuk kamu jalani.' },
-  pasangan: { bg: '#140a0e', acc: '#e4ab9f', line: 'Dari semua rencanaku tahun ini, yang paling kutunggu tetap waktu berdua sama kamu.' },
-  keluarga: { bg: '#0b0c0a', acc: '#d9bf86', line: 'Kalau nanti terasa berat, bilang, ya. Kita cari jalan keluarnya sama-sama.' }
-};
-const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
-let cardBlob = null, cardTimer = null;
-const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
-function wrapText(g, text, x, y, maxw, lh) {
-  const words = text.split(' '); let line = '';
-  for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxw && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; }
-  if (line) g.fillText(line, x, y); return y + lh;
-}
-async function drawCard() {
-  const g = cv.getContext && cv.getContext('2d'); if (!g) return;
-  try { await Promise.all(['400', '600', '800'].map(w => document.fonts.load(w + ' 40px "Plus Jakarta Sans"'))); } catch (e) {}
-  const c = CARD[v], W = 1080, H = 1350, X = 104;
-  g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
-  const glow = g.createRadialGradient(800, 380, 0, 800, 380, 720); glow.addColorStop(0, c.acc + '33'); glow.addColorStop(1, c.bg + '00'); g.fillStyle = glow; g.fillRect(0, 0, W, H);
-  const sx = 790, sy = 370, r = 210;
-  const sh = g.createRadialGradient(sx + 70, sy + r + 40, 10, sx + 70, sy + r + 40, r * 1.2); sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.fillRect(sx - r * 1.4, sy + r - 60, r * 3, 200);
-  const ball = g.createRadialGradient(sx - r * .38, sy - r * .44, r * .04, sx, sy, r);
-  ball.addColorStop(0, '#fffaf0'); ball.addColorStop(.12, c.acc); ball.addColorStop(.62, c.acc); ball.addColorStop(1, '#1d1408');
-  g.fillStyle = ball; g.beginPath(); g.arc(sx, sy, r, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = 'rgba(243,238,230,.10)'; g.lineWidth = 2; g.strokeRect(56, 56, W - 112, H - 112);
-  g.fillStyle = 'rgba(243,238,230,.6)'; g.font = '600 26px ' + FONT; g.fillText('MYWISH 2027', X, 150);
-  const n = clean($('nm').value) || (v === 'pasangan' ? 'Sayang' : v === 'keluarga' ? 'Keluargaku' : 'Kamu');
-  g.fillStyle = c.acc; g.font = '600 30px ' + FONT; g.fillText('Untuk', X, 760);
-  g.fillStyle = '#f3eee6'; let fs = 108; g.font = '800 ' + fs + 'px ' + FONT;
-  while (g.measureText(n).width > W - 2 * X && fs > 56) { fs -= 6; g.font = '800 ' + fs + 'px ' + FONT; }
-  g.fillText(n, X - 4, 760 + fs + 10);
-  let y = 760 + fs + 90;
-  g.fillStyle = '#f3eee6'; g.font = '700 44px ' + FONT; g.fillText('Selamat Tahun Baru 2027', X, y); y += 70;
-  g.fillStyle = 'rgba(243,238,230,.62)'; g.font = '400 32px ' + FONT; y = wrapText(g, c.line, X, y, W - 2 * X, 46);
-  const f = clean($('fn').value).slice(0, 30);
-  if (f) { g.fillStyle = c.acc; g.font = '600 30px ' + FONT; g.fillText('\u2014 ' + f, X, y + 24); }
-  g.fillStyle = 'rgba(243,238,230,.18)'; g.fillRect(X, H - 150, W - 2 * X, 1);
-  g.font = '500 22px ' + FONT; g.fillStyle = 'rgba(243,238,230,.4)'; const a = 'Made with love & grace by '; g.fillText(a, X, H - 104);
-  const aw = g.measureText(a).width; g.font = '800 22px ' + FONT; g.fillStyle = 'rgba(243,238,230,.85)'; g.fillText('reiv', X + aw, H - 104);
-  const rw = g.measureText('reiv').width; g.font = '500 22px ' + FONT; g.fillStyle = 'rgba(243,238,230,.4)'; g.fillText(' \u00b7 2026', X + aw + rw, H - 104);
-  const url = $('dl'); try { const d = cv.toDataURL('image/png'); $('cimg').src = d; url.href = d; } catch (e) {}
-  cardBlob = await new Promise(res => { try { cv.toBlob(res, 'image/png'); } catch (e) { res(null); } });
-}
-const cardSoon = () => { clearTimeout(cardTimer); cardTimer = setTimeout(drawCard, 250); };
-['nm', 'fn'].forEach(id => $(id).addEventListener('input', cardSoon));
-['ver'].forEach(id => $(id).addEventListener('click', cardSoon));
-$('share').addEventListener('click', async () => {
-  if (!okSender()) return;
-  await drawCard();
-  const text = $('msg').value;
-  try {
-    const file = cardBlob && new File([cardBlob], 'mywish-2027.png', { type: 'image/png' });
-    if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
-  } catch (e) { if (e && e.name === 'AbortError') return; }
-  $('nt').textContent = 'HP ini belum bisa membagikan gambar langsung. Simpan gambarnya dulu, lalu kirim lewat WhatsApp bersama pesannya.';
-  window.open($('wa').href, '_blank', 'noopener');
+
+// MyWish kartu quote: beberapa desain + 20 quote acak. Digambar di HP, tidak dikirim ke server.
+const MWCard = (() => {
+  const Q = [["Selalu baru tiap pagi; besar kesetiaan-Mu!", "They are new every morning: great is thy faithfulness.", "Ratapan 3:23", "Lamentations 3:23"], ["Inilah hari yang dijadikan TUHAN.", "This is the day which the LORD hath made.", "Mazmur 118:24", "Psalm 118:24"], ["Lihat, Aku hendak membuat sesuatu yang baru.", "Behold, I will do a new thing.", "Yesaya 43:19", "Isaiah 43:19"], ["Yang lama sudah berlalu, yang baru sudah datang.", "Old things are passed away; all things are become new.", "2 Korintus 5:17", "2 Corinthians 5:17"], ["Serahkanlah perbuatanmu kepada TUHAN, maka terlaksanalah segala rencanamu.", "Commit thy works unto the LORD, and thy thoughts shall be established.", "Amsal 16:3", "Proverbs 16:3"], ["Perjalanan seribu mil dimulai dari satu langkah.", "A journey of a thousand miles begins with a single step.", "Lao Tzu", "Lao Tzu"], ["Tuliskan di hatimu: setiap hari adalah hari terbaik dalam setahun.", "Write it on your heart that every day is the best day in the year.", "Ralph Waldo Emerson", "Ralph Waldo Emerson"], ["Kebahagiaan hidupmu bergantung pada kualitas pikiranmu.", "The happiness of your life depends on the quality of your thoughts.", "Marcus Aurelius", "Marcus Aurelius"], ["Tidak ada yang tetap selain perubahan.", "The only constant is change.", "Herakleitos", "Heraclitus"], ["Sedikit demi sedikit, lama-lama menjadi bukit.", "Little by little, it becomes a hill.", "Peribahasa Indonesia", "Indonesian proverb"], ["Berakit-rakit ke hulu, berenang-renang ke tepian.", "Paddle upstream first, swim to the shore later.", "Peribahasa Indonesia", "Indonesian proverb"], ["Di mana ada kemauan, di situ ada jalan.", "Where there's a will, there's a way.", "Peribahasa", "Proverb"], ["Bersatu kita teguh, bercerai kita runtuh.", "United we stand, divided we fall.", "Peribahasa", "Proverb"], ["Jatuh tujuh kali, bangkit delapan kali.", "Fall seven times, stand up eight.", "Peribahasa Jepang", "Japanese proverb"], ["Pelan-pelan juga tetap jalan.", "Slow is still moving.", "", ""], ["Langkah kecil, doa panjang.", "Small steps, long prayers.", "", ""], ["Tidak apa-apa mulai lagi.", "It's okay to begin again.", "", ""], ["Bawa yang baik, lepaskan yang berat.", "Keep what is good, let go of what is heavy.", "", ""], ["Tumbuh itu sunyi, tapi nyata.", "Growth is quiet, but it is real.", "", ""], ["Tahun berganti, harapan tetap menyala.", "The year turns, and hope stays lit.", "", ""]];
+  const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
+  const W = 1080, H = 1920, X = 110;
+  // tiap desain: nama, latar, tinta, redup, aksen, garis, hiasan
+  const D = [
+    { id: 'gading', name: 'Gading', bg: ['#f6f1e8', '#efe7da'], ink: '#1c1a17', mut: '#7a7268', acc: '#b8893e', rule: '#dcd2c2', deco: 'pearl', tint: '#e8d3a8' },
+    { id: 'malam', name: 'Malam', bg: ['#14120f', '#0a0908'], ink: '#f3eee6', mut: '#9b9387', acc: '#d6b276', rule: '#2e2a24', deco: 'gold', tint: '#d6b276' },
+    { id: 'senja', name: 'Senja', bg: ['#f6d8c6', '#e6e0f2'], ink: '#2b2330', mut: '#7c6e7c', acc: '#b0607a', rule: '#d9c6cf', deco: 'sun', tint: '#ffffff' },
+    { id: 'garis', name: 'Garis', bg: ['#fbfaf7', '#f4f2ec'], ink: '#191919', mut: '#7d7a74', acc: '#191919', rule: '#dedad2', deco: 'year', tint: '#191919' },
+    { id: 'kabut', name: 'Kabut', bg: ['#1d2533', '#0d1118'], ink: '#eef1f6', mut: '#93a0b4', acc: '#c9d6f0', rule: '#2a3344', deco: 'moon', tint: '#c9d6f0' },
+    { id: 'sage', name: 'Sage', bg: ['#e9ede3', '#dfe5d7'], ink: '#243021', mut: '#6c7866', acc: '#5f7350', rule: '#cbd4c1', deco: 'arch', tint: '#cfd9c2' },
+    { id: 'mawar', name: 'Mawar', bg: ['#f8eeec', '#f1e1df'], ink: '#2a1d1d', mut: '#8a7372', acc: '#b86862', rule: '#e6d3d0', deco: 'pearl', tint: '#efc4bf' }
+  ];
+  const wrap = (g, t, maxw) => { const out = []; let cur = ''; for (const w of t.split(' ')) { const s = cur ? cur + ' ' + w : w; if (g.measureText(s).width > maxw && cur) { out.push(cur); cur = w; } else cur = s; } if (cur) out.push(cur); return out; };
+  function sphere(g, d, x, y, r, dark) {
+    const sh = g.createRadialGradient(x, y + r * 1.05, 4, x, y + r * 1.05, r * 1.25); sh.addColorStop(0, dark ? 'rgba(0,0,0,.6)' : 'rgba(60,40,20,.16)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+    g.save(); g.translate(x, y + r * 1.05); g.scale(1, .24); g.translate(-x, -(y + r * 1.05)); g.fillStyle = sh; g.beginPath(); g.arc(x, y + r * 1.05, r * 1.25, 0, 7); g.fill(); g.restore();
+    if (dark) { const gl = g.createRadialGradient(x, y, 0, x, y, r * 3.2); gl.addColorStop(0, d.acc + '30'); gl.addColorStop(1, d.acc + '00'); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
+    const b = g.createRadialGradient(x - r * .36, y - r * .42, r * .03, x, y, r);
+    b.addColorStop(0, '#fffdf8'); b.addColorStop(.16, dark ? d.acc : d.tint); b.addColorStop(.7, dark ? d.acc : d.tint); b.addColorStop(1, dark ? '#2a1d0c' : d.acc);
+    g.fillStyle = b; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  }
+  function deco(g, d) {
+    const cx = W / 2;
+    if (d.deco === 'pearl') sphere(g, d, cx, 520, 118, false);
+    else if (d.deco === 'gold') sphere(g, d, cx, 520, 118, true);
+    else if (d.deco === 'sun') { const s = g.createRadialGradient(cx, 560, 0, cx, 560, 330); s.addColorStop(0, 'rgba(255,255,255,.95)'); s.addColorStop(.42, 'rgba(255,248,240,.55)'); s.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = s; g.fillRect(0, 0, W, H); }
+    else if (d.deco === 'year') { g.strokeStyle = 'rgba(25,25,25,.16)'; g.lineWidth = 2; g.strokeRect(60, 60, W - 120, H - 120); g.font = '800 300px ' + FONT; g.textAlign = 'center'; g.lineWidth = 2.5; g.strokeStyle = 'rgba(25,25,25,.22)'; g.strokeText('2027', cx, 640); }
+    else if (d.deco === 'moon') { g.strokeStyle = 'rgba(201,214,240,.35)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, 520, 150, 0, 7); g.stroke(); const m = g.createRadialGradient(cx - 18, 500, 4, cx, 520, 62); m.addColorStop(0, '#ffffff'); m.addColorStop(1, '#c9d6f0'); g.fillStyle = m; g.beginPath(); g.arc(cx, 520, 58, 0, 7); g.fill(); for (let k = 0; k < 40; k++) { const a = Math.sin(k * 91.7) * .5 + .5, bb = Math.sin(k * 37.3) * .5 + .5; g.fillStyle = 'rgba(238,241,246,' + (.15 + .4 * a) + ')'; g.beginPath(); g.arc(80 + a * 920, 120 + bb * 1500, 1.5 + 1.5 * a, 0, 7); g.fill(); } }
+    else if (d.deco === 'arch') { g.fillStyle = d.tint; const w = 300, h = 420, x = cx - w / 2, y = 300; g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + w / 2); g.arc(cx, y + w / 2, w / 2, Math.PI, 0); g.lineTo(x + w, y + h); g.closePath(); g.fill(); g.fillStyle = d.acc; g.beginPath(); g.arc(cx, y + 210, 26, 0, 7); g.fill(); }
+  }
+  async function draw(cv, o) {
+    const g = cv.getContext && cv.getContext('2d'); if (!g) return;
+    try { await Promise.all(['500', '600', '800'].map(w => document.fonts.load(w + ' 40px "Plus Jakarta Sans"'))); } catch (e) {}
+    cv.width = W; cv.height = H;
+    const d = D[o.design % D.length], qq = Q[o.quote % Q.length], en = o.lang === 'en', q = qq[en ? 1 : 0], src = qq[en ? 3 : 2];
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, d.bg[0]); bg.addColorStop(1, d.bg[1]); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    deco(g, d); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillStyle = d.mut; g.font = '600 24px ' + FONT; g.fillText('MyWish 2027', W / 2, 150);
+    let fs = 70; g.font = '500 ' + fs + 'px ' + FONT; let ls = wrap(g, q, W - 2 * X);
+    while (ls.length > 4 && fs > 40) { fs -= 4; g.font = '500 ' + fs + 'px ' + FONT; ls = wrap(g, q, W - 2 * X); }
+    const lh = Math.round(fs * 1.36); let y = 1040 - (ls.length * lh) / 2 + fs;
+    if (o.to) { g.fillStyle = d.acc; g.font = '600 26px ' + FONT; g.fillText((o.lang === 'en' ? 'FOR ' : 'UNTUK ') + o.to.toUpperCase(), W / 2, y - fs - 60); g.font = '500 ' + fs + 'px ' + FONT; }
+    g.fillStyle = d.ink; for (const l of ls) { g.fillText(l, W / 2, y); y += lh; }
+    g.fillStyle = d.acc; g.fillRect(W / 2 - 28, y + 6, 56, 3);
+    if (src) { g.fillStyle = d.mut; g.font = '500 26px ' + FONT; g.fillText(src, W / 2, y + 74); y += 50; }
+    if (o.from) { g.fillStyle = d.acc; g.font = '600 28px ' + FONT; g.fillText((en ? 'from ' : 'dari ') + o.from, W / 2, y + 110); }
+    g.fillStyle = d.acc; g.font = '600 26px ' + FONT; g.fillText('@hansvierz', W / 2, H - 290);
+    g.fillStyle = d.rule; g.fillRect(X, H - 170, W - 2 * X, 2);
+    g.textAlign = 'left'; g.font = '500 22px ' + FONT; g.fillStyle = d.mut; const a = 'Made with love & grace by '; g.fillText(a, X, H - 120);
+    const aw = g.measureText(a).width; g.font = '800 22px ' + FONT; g.fillStyle = d.ink; g.fillText('reiv', X + aw, H - 120);
+    const rw = g.measureText('reiv').width; g.font = '500 22px ' + FONT; g.fillStyle = d.mut; g.fillText(' \u00b7 2026', X + aw + rw, H - 120);
+    g.textAlign = 'right'; g.fillText('hansvier.github.io/mywish2027', W - X, H - 120); g.textAlign = 'left';
+  }
+  const pick = (n, not) => { let k = Math.floor(Math.random() * n); if (n > 1 && k === not) k = (k + 1 + Math.floor(Math.random() * (n - 1))) % n; return k; };
+  const text = (o) => { const e = o.lang === 'en', q = Q[o.quote % Q.length], s = q[e ? 3 : 2]; return '\u201c' + q[e ? 1 : 0] + '\u201d' + (s ? ' \u2014 ' + s : ''); };
+  // UI bersama: pilihan desain, acak quote, ID/EN, simpan, bagikan
+  function mount(root, opts) {
+    const st = { design: pick(D.length), quote: pick(Q.length), lang: opts.lang || 'id' };
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    root.innerHTML = '<img class="mwimg" alt="Kartu quote MyWish"><div class="mwdes" role="group" aria-label="Pilih desain"></div>' +
+      '<div class="mwrow"><button type="button" class="btn mwq">Acak quote</button><button type="button" class="btn mwl" aria-label="Ganti bahasa quote">EN</button></div>' +
+      '<div class="mwrow"><button type="button" class="btn p mwsh">Bagikan ke WhatsApp</button><a class="btn mwdl" download="mywish-2027.png">Simpan gambar</a></div>' +
+      '<p class="mwnote" aria-live="polite">' + (opts.note || '') + '</p>';
+    const $ = s => root.querySelector(s), img = $('.mwimg'), dl = $('.mwdl'), des = $('.mwdes'), note = $('.mwnote');
+    D.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mwsw'; b.title = d.name; b.setAttribute('aria-label', 'Desain ' + d.name); b.style.background = 'linear-gradient(160deg,' + d.bg[0] + ',' + d.bg[1] + ')'; b.innerHTML = '<i style="background:' + d.acc + '"></i><span>' + d.name + '</span>'; b.addEventListener('click', e => { e.stopPropagation(); st.design = k; render(); }); des.append(b); });
+    let blob = null, busy = null;
+    async function render() {
+      des.querySelectorAll('.mwsw').forEach((b, k) => b.setAttribute('aria-pressed', String(k === st.design)));
+      $('.mwl').textContent = st.lang === 'en' ? 'ID' : 'EN';
+      const p = Object.assign({}, st, opts.extra ? opts.extra() : {});
+      await draw(cv, p);
+      try { const u = cv.toDataURL('image/png'); img.src = u; dl.href = u; } catch (e) {}
+      blob = await new Promise(r => { try { cv.toBlob(r, 'image/png'); } catch (e) { r(null); } });
+    }
+    const go = () => { busy = render(); return busy; };
+    $('.mwq').addEventListener('click', e => { e.stopPropagation(); st.quote = pick(Q.length, st.quote); go(); });
+    $('.mwl').addEventListener('click', e => { e.stopPropagation(); st.lang = st.lang === 'en' ? 'id' : 'en'; go(); });
+    dl.addEventListener('click', e => e.stopPropagation());
+    $('.mwsh').addEventListener('click', async e => {
+      e.stopPropagation(); if (opts.before && !opts.before()) return; await go();
+      const t = opts.shareText ? opts.shareText(text(st)) : text(st);
+      try { const f = blob && new File([blob], 'mywish-2027.png', { type: 'image/png' }); if (f && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: t }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+      note.textContent = st.lang === 'en' ? "This phone can't share images directly. Save the image first, then attach it in WhatsApp." : 'HP ini belum bisa membagikan gambar langsung. Simpan gambarnya dulu, lalu lampirkan di WhatsApp.';
+      try { dl.click(); } catch (err) {}
+      window.open(opts.waHref ? opts.waHref() : 'https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
+    });
+    go();
+    return { redraw: () => { clearTimeout(mount.t); mount.t = setTimeout(go, 250); }, state: st };
+  }
+  return { draw, mount, designs: D, quotes: Q };
+})();
+
+// kartu quote: desain dipilih, quote acak, dibuat di HP pengirim (tidak dikirim ke server)
+const card = MWCard.mount($('mwc'), {
+  extra: () => ({ to: clean($('nm').value), from: clean($('fn').value).slice(0, 30) }),
+  before: () => { if (okSender()) return true; $('nt').textContent = 'Isi nama dan nomor WhatsApp kamu dulu di langkah 1.'; return false; },
+  shareText: () => $('msg').value, waHref: () => $('wa').href
 });
-drawCard();
+['nm', 'fn'].forEach(id => $(id).addEventListener('input', card.redraw));
 
 const intro = $('intro');
 $('go').addEventListener('click', e => {
