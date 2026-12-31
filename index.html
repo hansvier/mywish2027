@@ -65,10 +65,13 @@ input:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0
 .wrap{opacity:0;transform:translateY(14px);transition:opacity .8s ease .5s,transform .9s cubic-bezier(.2,.7,.2,1) .5s}
 body.in .wrap{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){#intro,.wrap{transition:none}#intro .orb3{animation:none}.wipe{display:none}}
+#snd{position:fixed;top:10px;right:10px;z-index:50;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:var(--mut);display:grid;place-items:center;cursor:pointer}
+#snd svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 </style>
 </head>
 <body data-v="umum">
+<button id="snd" type="button" aria-label="Matikan musik" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
 <section id="intro" aria-label="Pembuka">
   <div class="orb3" aria-hidden="true"></div>
   <h2>MyWish <span>2027</span></h2>
@@ -174,8 +177,55 @@ const copy = async (txt, ok) => { try { await navigator.clipboard.writeText(txt)
 $('cp').addEventListener('click', () => copy($('msg').value, 'Pesan sudah disalin.'));
 $('cl').addEventListener('click', () => copy(link(), 'Link sudah disalin.'));
 render();
+// Musik piano lembut buatan sendiri (WebAudio, tanpa file lagu). Akor dan tempo per versi dari MUSIC.
+const Music = (() => {
+  let ac = null, out = null, timer = null, next = 0, step = 0, on = false, P = null;
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  function setup(ctx) {
+    ac = ctx; out = ac.createGain(); out.gain.value = 0;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2800;
+    const rev = ac.createConvolver(), len = Math.floor(ac.sampleRate * 2.8), ir = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 3); }
+    rev.buffer = ir; const wet = ac.createGain(); wet.gain.value = .32;
+    out.connect(lp); lp.connect(ac.destination); lp.connect(rev); rev.connect(wet); wet.connect(ac.destination);
+  }
+  function note(m, t, vel, dur) {
+    const f = mtof(m), g = ac.createGain();
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .01);
+    g.gain.exponentialRampToValueAtTime(vel * .3, t + .35); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    [[1, 'triangle', 1], [2, 'sine', .32], [3, 'sine', .1], [4.01, 'sine', .04]].forEach(([h, type, a]) => {
+      const o = ac.createOscillator(), og = ac.createGain(); o.type = type; o.frequency.value = f * h; og.gain.value = a;
+      o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + .05);
+    });
+    g.connect(out);
+  }
+  const ARP = [0, 1, 2, 3, 2, 1, 2, 1];
+  function sched() {
+    const e = 60 / P.bpm / 2;
+    while (next < ac.currentTime + .7) {
+      const ch = P.chords[Math.floor(step / 8) % P.chords.length], s = step % 8, tones = ch.slice(1);
+      if (s === 0) note(ch[0], next, .15, 3.6);
+      if (s === 4) note(ch[0] + 7, next, .06, 2.4);
+      note(tones[ARP[s] % tones.length], next + (Math.random() - .5) * .012, s === 0 ? .075 : .05, 1.9);
+      if (step % 16 === 6 || step % 32 === 12) note(tones[tones.length - 1] + 12, next, .045, 2.6);
+      next += e; step++;
+    }
+  }
+  return {
+    start(ctx, conf) { if (on || !ctx) return; P = conf; setup(ctx); on = true; next = ac.currentTime + .15; sched(); timer = setInterval(sched, 160); },
+    volume(v) { if (out) out.gain.setTargetAtTime(v, ac.currentTime, .8); }
+  };
+})();
+
+const MUS = {bpm: 76, chords: [[36, 60, 64, 67, 72], [31, 59, 62, 67, 71], [33, 60, 64, 69, 72], [29, 60, 65, 69, 72]]};
+let ac = null, muted = false; try { muted = localStorage.getItem('ucapan.mute') === '1'; } catch (e) {}
+const snd = $('snd'), setSnd = () => { snd.querySelector('.w').style.opacity = muted ? 0 : 1; snd.setAttribute('aria-pressed', String(!muted)); snd.setAttribute('aria-label', muted ? 'Nyalakan musik' : 'Matikan musik'); };
+const musicOn = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } } if (ac.state === 'suspended') ac.resume().catch(() => {}); Music.start(ac, MUS); Music.volume(muted ? 0 : .7); };
+snd.addEventListener('click', () => { muted = !muted; try { localStorage.setItem('ucapan.mute', muted ? '1' : '0'); } catch (e) {} musicOn(); setSnd(); });
+setSnd();
 const intro = $('intro');
 $('go').addEventListener('click', e => {
+  musicOn();
   const r = e.currentTarget.getBoundingClientRect(), w = document.createElement('div'); w.className = 'wipe';
   w.style.left = (r.left + r.width / 2) + 'px'; w.style.top = (r.top + r.height / 2) + 'px'; document.body.append(w); setTimeout(() => w.remove(), 1200);
   intro.classList.add('go'); document.body.classList.add('in'); setTimeout(() => { intro.hidden = true; $('fn').focus({ preventScroll: true }); }, 1300);
