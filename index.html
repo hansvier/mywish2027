@@ -67,6 +67,9 @@ body.in .wrap{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){#intro,.wrap{transition:none}#intro .orb3{animation:none}.wipe{display:none}}
 #snd{position:fixed;top:10px;right:10px;z-index:50;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:var(--mut);display:grid;place-items:center;cursor:pointer}
 #snd svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cardimg{display:block;width:100%;max-width:340px;margin:6px auto 0;border-radius:16px;border:1px solid var(--line);aspect-ratio:4/5;object-fit:cover;background:var(--card)}
+.cardrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;justify-content:center}
+.cardrow .btn{flex:1 1 0;justify-content:center}
 button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .credit{letter-spacing:.08em}.credit b{font-weight:800;color:var(--ink);letter-spacing:.04em}
 </style>
@@ -111,6 +114,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
       <div class="link" id="lk"></div>
       <label for="msg">Pesan undangan, bisa diedit</label>
       <textarea id="msg"></textarea>
+    </div>
+    <div class="card">
+      <span class="lab">Kartu ucapan</span>
+      <img class="cardimg" id="cimg" alt="Pratinjau kartu ucapan">
+      <div class="cardrow">
+        <button class="btn p" id="share" type="button">Bagikan kartu + pesan</button>
+        <a class="btn" id="dl" download="mywish-2027.png">Simpan gambar</a>
+      </div>
+      <p class="note">Di HP, tombol bagikan membuka pilihan aplikasi. Pilih WhatsApp lalu pilih penerimanya.</p>
     </div>
     <p class="req" id="rq" aria-live="polite"></p>
     <div class="row">
@@ -164,7 +176,7 @@ function render() {
   S = clean($('fn').value).slice(0, 30) || 'aku';
   const n = clean($('nm').value), l = link(), ok = okSender();
   $('rq').textContent = ok ? '' : 'Isi nama dan nomor WhatsApp kamu dulu di langkah 1, supaya balasan masuk ke kamu.';
-  ['wa', 'cp', 'cl'].forEach(id => $(id).setAttribute('aria-disabled', String(!ok)));
+  ['wa', 'cp', 'cl', 'share', 'dl'].forEach(id => $(id).setAttribute('aria-disabled', String(!ok)));
   $('lk').textContent = l;
   if (!edited) $('msg').value = T[v][s](n).replace('{link}', l);
   $('wa').href = 'https://wa.me/' + phone($('ph').value) + '?text=' + encodeURIComponent($('msg').value);
@@ -229,6 +241,67 @@ const snd = $('snd'), setSnd = () => { snd.querySelector('.w').style.opacity = m
 const musicOn = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } } if (ac.state === 'suspended') ac.resume().catch(() => {}); Music.start(ac, MUS); Music.volume(muted ? 0 : .7); };
 snd.addEventListener('click', () => { muted = !muted; try { localStorage.setItem('ucapan.mute', muted ? '1' : '0'); } catch (e) {} musicOn(); setSnd(); });
 setSnd();
+
+// kartu ucapan bergambar, dibuat di HP pengirim (tidak dikirim ke server)
+const CARD = {
+  umum: { bg: '#0c0b0a', acc: '#d6b276', line: 'Semoga ada banyak hari yang rasanya ringan untuk kamu jalani.' },
+  pasangan: { bg: '#140a0e', acc: '#e4ab9f', line: 'Dari semua rencanaku tahun ini, yang paling kutunggu tetap waktu berdua sama kamu.' },
+  keluarga: { bg: '#0b0c0a', acc: '#d9bf86', line: 'Kalau nanti terasa berat, bilang, ya. Kita cari jalan keluarnya sama-sama.' }
+};
+const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+let cardBlob = null, cardTimer = null;
+const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
+function wrapText(g, text, x, y, maxw, lh) {
+  const words = text.split(' '); let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxw && line) { g.fillText(line, x, y); y += lh; line = w; } else line = t; }
+  if (line) g.fillText(line, x, y); return y + lh;
+}
+async function drawCard() {
+  const g = cv.getContext && cv.getContext('2d'); if (!g) return;
+  try { await Promise.all(['400', '600', '800'].map(w => document.fonts.load(w + ' 40px "Plus Jakarta Sans"'))); } catch (e) {}
+  const c = CARD[v], W = 1080, H = 1350, X = 104;
+  g.fillStyle = c.bg; g.fillRect(0, 0, W, H);
+  const glow = g.createRadialGradient(800, 380, 0, 800, 380, 720); glow.addColorStop(0, c.acc + '33'); glow.addColorStop(1, c.bg + '00'); g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  const sx = 790, sy = 370, r = 210;
+  const sh = g.createRadialGradient(sx + 70, sy + r + 40, 10, sx + 70, sy + r + 40, r * 1.2); sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.fillRect(sx - r * 1.4, sy + r - 60, r * 3, 200);
+  const ball = g.createRadialGradient(sx - r * .38, sy - r * .44, r * .04, sx, sy, r);
+  ball.addColorStop(0, '#fffaf0'); ball.addColorStop(.12, c.acc); ball.addColorStop(.62, c.acc); ball.addColorStop(1, '#1d1408');
+  g.fillStyle = ball; g.beginPath(); g.arc(sx, sy, r, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = 'rgba(243,238,230,.10)'; g.lineWidth = 2; g.strokeRect(56, 56, W - 112, H - 112);
+  g.fillStyle = 'rgba(243,238,230,.6)'; g.font = '600 26px ' + FONT; g.fillText('MYWISH 2027', X, 150);
+  const n = clean($('nm').value) || (v === 'pasangan' ? 'Sayang' : v === 'keluarga' ? 'Keluargaku' : 'Kamu');
+  g.fillStyle = c.acc; g.font = '600 30px ' + FONT; g.fillText('Untuk', X, 760);
+  g.fillStyle = '#f3eee6'; let fs = 108; g.font = '800 ' + fs + 'px ' + FONT;
+  while (g.measureText(n).width > W - 2 * X && fs > 56) { fs -= 6; g.font = '800 ' + fs + 'px ' + FONT; }
+  g.fillText(n, X - 4, 760 + fs + 10);
+  let y = 760 + fs + 90;
+  g.fillStyle = '#f3eee6'; g.font = '700 44px ' + FONT; g.fillText('Selamat Tahun Baru 2027', X, y); y += 70;
+  g.fillStyle = 'rgba(243,238,230,.62)'; g.font = '400 32px ' + FONT; y = wrapText(g, c.line, X, y, W - 2 * X, 46);
+  const f = clean($('fn').value).slice(0, 30);
+  if (f) { g.fillStyle = c.acc; g.font = '600 30px ' + FONT; g.fillText('\u2014 ' + f, X, y + 24); }
+  g.fillStyle = 'rgba(243,238,230,.18)'; g.fillRect(X, H - 150, W - 2 * X, 1);
+  g.font = '500 22px ' + FONT; g.fillStyle = 'rgba(243,238,230,.4)'; const a = 'Made with love & grace by '; g.fillText(a, X, H - 104);
+  const aw = g.measureText(a).width; g.font = '800 22px ' + FONT; g.fillStyle = 'rgba(243,238,230,.85)'; g.fillText('reiv', X + aw, H - 104);
+  const rw = g.measureText('reiv').width; g.font = '500 22px ' + FONT; g.fillStyle = 'rgba(243,238,230,.4)'; g.fillText(' \u00b7 2026', X + aw + rw, H - 104);
+  const url = $('dl'); try { const d = cv.toDataURL('image/png'); $('cimg').src = d; url.href = d; } catch (e) {}
+  cardBlob = await new Promise(res => { try { cv.toBlob(res, 'image/png'); } catch (e) { res(null); } });
+}
+const cardSoon = () => { clearTimeout(cardTimer); cardTimer = setTimeout(drawCard, 250); };
+['nm', 'fn'].forEach(id => $(id).addEventListener('input', cardSoon));
+['ver'].forEach(id => $(id).addEventListener('click', cardSoon));
+$('share').addEventListener('click', async () => {
+  if (!okSender()) return;
+  await drawCard();
+  const text = $('msg').value;
+  try {
+    const file = cardBlob && new File([cardBlob], 'mywish-2027.png', { type: 'image/png' });
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  $('nt').textContent = 'HP ini belum bisa membagikan gambar langsung. Simpan gambarnya dulu, lalu kirim lewat WhatsApp bersama pesannya.';
+  window.open($('wa').href, '_blank', 'noopener');
+});
+drawCard();
+
 const intro = $('intro');
 $('go').addEventListener('click', e => {
   musicOn();
