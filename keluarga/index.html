@@ -19,7 +19,7 @@
 <link rel="modulepreload" href="../vendor/three.module.min.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0c0a;--acc:#d9bf86;--ink:#f3eee6;--mut:rgba(243,238,230,.6);--line:rgba(243,238,230,.16);--card:rgba(243,238,230,.055);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -111,8 +111,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .credit{letter-spacing:.08em}.credit b{font-weight:800;color:var(--ink);letter-spacing:.04em}
 .mwimg{display:block;width:min(260px,62vw);aspect-ratio:9/16;margin:6px auto 0;border-radius:18px;border:1px solid var(--line);background:var(--card);object-fit:cover;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
 .mwdes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px auto 0;max-width:24rem}
-.mwsw{position:relative;width:52px;height:68px;border-radius:12px;border:1px solid var(--line);cursor:pointer;padding:0;display:grid;place-items:center;transition:transform .2s,box-shadow .2s}
-.mwsw i{width:14px;height:14px;border-radius:50%;display:block}
+.mwsw{position:relative;width:54px;height:96px;border-radius:10px;border:1px solid var(--line);cursor:pointer;padding:0;overflow:visible;background:var(--card);transition:transform .2s,box-shadow .2s}
+.mwsw canvas{display:block;width:100%;height:100%;border-radius:9px}
 .mwsw span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:500 10px "Plus Jakarta Sans",sans-serif;color:var(--mut);white-space:nowrap}
 .mwsw[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);transform:translateY(-2px)}
 .mwrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
@@ -192,7 +192,7 @@ function replyText() {
     L.push('', '*' + label + '*');
     items.forEach(x => L.push('\u2022 ' + x));
   });
-  L.push('', '_via MyWish 2027_');
+  L.push('', '_via_ *MyWish 2027*');
   return L.join('\n');
 }
 function fmtDate(v) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return ''; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); try { return d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return v; } }
@@ -508,65 +508,103 @@ addEventListener('keydown', e => {
   else if ((e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') && box && box.onTap) { e.preventDefault(); box.onTap(W / 2, H * .3); }
 });
 
-// MyWish kartu quote: beberapa desain + 20 quote acak. Digambar di HP, tidak dikirim ke server.
+// MyWish kartu quote: 7 desain + 20 quote acak. Digambar di HP, tidak dikirim ke server.
 const MWCard = (() => {
   const Q = [["Selalu baru tiap pagi; besar kesetiaan-Mu!", "They are new every morning: great is thy faithfulness.", "Ratapan 3:23", "Lamentations 3:23"], ["Inilah hari yang dijadikan TUHAN.", "This is the day which the LORD hath made.", "Mazmur 118:24", "Psalm 118:24"], ["Lihat, Aku hendak membuat sesuatu yang baru.", "Behold, I will do a new thing.", "Yesaya 43:19", "Isaiah 43:19"], ["Yang lama sudah berlalu, yang baru sudah datang.", "Old things are passed away; all things are become new.", "2 Korintus 5:17", "2 Corinthians 5:17"], ["Serahkanlah perbuatanmu kepada TUHAN, maka terlaksanalah segala rencanamu.", "Commit thy works unto the LORD, and thy thoughts shall be established.", "Amsal 16:3", "Proverbs 16:3"], ["Perjalanan seribu mil dimulai dari satu langkah.", "A journey of a thousand miles begins with a single step.", "Lao Tzu", "Lao Tzu"], ["Tuliskan di hatimu: setiap hari adalah hari terbaik dalam setahun.", "Write it on your heart that every day is the best day in the year.", "Ralph Waldo Emerson", "Ralph Waldo Emerson"], ["Kebahagiaan hidupmu bergantung pada kualitas pikiranmu.", "The happiness of your life depends on the quality of your thoughts.", "Marcus Aurelius", "Marcus Aurelius"], ["Tidak ada yang tetap selain perubahan.", "The only constant is change.", "Herakleitos", "Heraclitus"], ["Sedikit demi sedikit, lama-lama menjadi bukit.", "Little by little, it becomes a hill.", "Peribahasa Indonesia", "Indonesian proverb"], ["Berakit-rakit ke hulu, berenang-renang ke tepian.", "Paddle upstream first, swim to the shore later.", "Peribahasa Indonesia", "Indonesian proverb"], ["Di mana ada kemauan, di situ ada jalan.", "Where there's a will, there's a way.", "Peribahasa", "Proverb"], ["Bersatu kita teguh, bercerai kita runtuh.", "United we stand, divided we fall.", "Peribahasa", "Proverb"], ["Jatuh tujuh kali, bangkit delapan kali.", "Fall seven times, stand up eight.", "Peribahasa Jepang", "Japanese proverb"], ["Pelan-pelan juga tetap jalan.", "Slow is still moving.", "", ""], ["Langkah kecil, doa panjang.", "Small steps, long prayers.", "", ""], ["Tidak apa-apa mulai lagi.", "It's okay to begin again.", "", ""], ["Bawa yang baik, lepaskan yang berat.", "Keep what is good, let go of what is heavy.", "", ""], ["Tumbuh itu sunyi, tapi nyata.", "Growth is quiet, but it is real.", "", ""], ["Tahun berganti, harapan tetap menyala.", "The year turns, and hope stays lit.", "", ""]];
-  const FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
-  const W = 1080, H = 1920, X = 110;
-  // tiap desain: nama, latar, tinta, redup, aksen, garis, hiasan
-  const D = [
-    { id: 'gading', name: 'Gading', bg: ['#f6f1e8', '#efe7da'], ink: '#1c1a17', mut: '#7a7268', acc: '#b8893e', rule: '#dcd2c2', deco: 'pearl', tint: '#e8d3a8' },
-    { id: 'malam', name: 'Malam', bg: ['#14120f', '#0a0908'], ink: '#f3eee6', mut: '#9b9387', acc: '#d6b276', rule: '#2e2a24', deco: 'gold', tint: '#d6b276' },
-    { id: 'senja', name: 'Senja', bg: ['#f6d8c6', '#e6e0f2'], ink: '#2b2330', mut: '#7c6e7c', acc: '#b0607a', rule: '#d9c6cf', deco: 'sun', tint: '#ffffff' },
-    { id: 'garis', name: 'Garis', bg: ['#fbfaf7', '#f4f2ec'], ink: '#191919', mut: '#7d7a74', acc: '#191919', rule: '#dedad2', deco: 'year', tint: '#191919' },
-    { id: 'kabut', name: 'Kabut', bg: ['#1d2533', '#0d1118'], ink: '#eef1f6', mut: '#93a0b4', acc: '#c9d6f0', rule: '#2a3344', deco: 'moon', tint: '#c9d6f0' },
-    { id: 'sage', name: 'Sage', bg: ['#e9ede3', '#dfe5d7'], ink: '#243021', mut: '#6c7866', acc: '#5f7350', rule: '#cbd4c1', deco: 'arch', tint: '#cfd9c2' },
-    { id: 'mawar', name: 'Mawar', bg: ['#f8eeec', '#f1e1df'], ink: '#2a1d1d', mut: '#8a7372', acc: '#b86862', rule: '#e6d3d0', deco: 'pearl', tint: '#efc4bf' }
-  ];
+  const F = w => w + ' {S}px "Plus Jakarta Sans", system-ui, sans-serif';
+  const font = (g, w, s) => { g.font = F(w).replace('{S}', s); };
+  const W = 1080, H = 1920, X = 100, TAU = Math.PI * 2;
+  const sp = (g, v) => { try { g.letterSpacing = v; } catch (e) {} };
+  const rr = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const lin = (g, y0, y1, st) => { const l = g.createLinearGradient(0, y0, 0, y1); st.forEach(([o, c]) => l.addColorStop(o, c)); return l; };
+  const blob = (g, x, y, r, c) => { const b = g.createRadialGradient(x, y, 0, x, y, r); b.addColorStop(0, c); b.addColorStop(1, c.replace(/[\d.]+\)$/, '0)')); g.fillStyle = b; g.fillRect(x - r, y - r, r * 2, r * 2); };
   const wrap = (g, t, maxw) => { const out = []; let cur = ''; for (const w of t.split(' ')) { const s = cur ? cur + ' ' + w : w; if (g.measureText(s).width > maxw && cur) { out.push(cur); cur = w; } else cur = s; } if (cur) out.push(cur); return out; };
-  function sphere(g, d, x, y, r, dark) {
-    const sh = g.createRadialGradient(x, y + r * 1.05, 4, x, y + r * 1.05, r * 1.25); sh.addColorStop(0, dark ? 'rgba(0,0,0,.6)' : 'rgba(60,40,20,.16)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
-    g.save(); g.translate(x, y + r * 1.05); g.scale(1, .24); g.translate(-x, -(y + r * 1.05)); g.fillStyle = sh; g.beginPath(); g.arc(x, y + r * 1.05, r * 1.25, 0, 7); g.fill(); g.restore();
-    if (dark) { const gl = g.createRadialGradient(x, y, 0, x, y, r * 3.2); gl.addColorStop(0, d.acc + '30'); gl.addColorStop(1, d.acc + '00'); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
-    const b = g.createRadialGradient(x - r * .36, y - r * .42, r * .03, x, y, r);
-    b.addColorStop(0, '#fffdf8'); b.addColorStop(.16, dark ? d.acc : d.tint); b.addColorStop(.7, dark ? d.acc : d.tint); b.addColorStop(1, dark ? '#2a1d0c' : d.acc);
-    g.fillStyle = b; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  let noise = null;
+  function grain(g, a) {
+    try {
+      if (!noise) { noise = document.createElement('canvas'); noise.width = noise.height = 160; const n = noise.getContext('2d'), im = n.createImageData(160, 160); for (let k = 0; k < im.data.length; k += 4) { const v = Math.random() * 255; im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255; } n.putImageData(im, 0, 0); }
+      g.save(); g.globalAlpha = a; g.globalCompositeOperation = 'overlay'; g.fillStyle = g.createPattern(noise, 'repeat'); g.fillRect(0, 0, W, H); g.restore();
+    } catch (e) {}
   }
-  function deco(g, d) {
-    const cx = W / 2;
-    if (d.deco === 'pearl') sphere(g, d, cx, 520, 118, false);
-    else if (d.deco === 'gold') sphere(g, d, cx, 520, 118, true);
-    else if (d.deco === 'sun') { const s = g.createRadialGradient(cx, 560, 0, cx, 560, 330); s.addColorStop(0, 'rgba(255,255,255,.95)'); s.addColorStop(.42, 'rgba(255,248,240,.55)'); s.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = s; g.fillRect(0, 0, W, H); }
-    else if (d.deco === 'year') { g.strokeStyle = 'rgba(25,25,25,.16)'; g.lineWidth = 2; g.strokeRect(60, 60, W - 120, H - 120); g.font = '800 300px ' + FONT; g.textAlign = 'center'; g.lineWidth = 2.5; g.strokeStyle = 'rgba(25,25,25,.22)'; g.strokeText('2027', cx, 640); }
-    else if (d.deco === 'moon') { g.strokeStyle = 'rgba(201,214,240,.35)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, 520, 150, 0, 7); g.stroke(); const m = g.createRadialGradient(cx - 18, 500, 4, cx, 520, 62); m.addColorStop(0, '#ffffff'); m.addColorStop(1, '#c9d6f0'); g.fillStyle = m; g.beginPath(); g.arc(cx, 520, 58, 0, 7); g.fill(); for (let k = 0; k < 40; k++) { const a = Math.sin(k * 91.7) * .5 + .5, bb = Math.sin(k * 37.3) * .5 + .5; g.fillStyle = 'rgba(238,241,246,' + (.15 + .4 * a) + ')'; g.beginPath(); g.arc(80 + a * 920, 120 + bb * 1500, 1.5 + 1.5 * a, 0, 7); g.fill(); } }
-    else if (d.deco === 'arch') { g.fillStyle = d.tint; const w = 300, h = 420, x = cx - w / 2, y = 300; g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + w / 2); g.arc(cx, y + w / 2, w / 2, Math.PI, 0); g.lineTo(x + w, y + h); g.closePath(); g.fill(); g.fillStyle = d.acc; g.beginPath(); g.arc(cx, y + 210, 26, 0, 7); g.fill(); }
+  function pearl(g, x, y, r, c0, c1, c2, shadow) {
+    if (shadow) { g.save(); g.translate(x, y + r * 1.08); g.scale(1, .2); blob(g, 0, 0, r * 1.2, shadow); g.restore(); }
+    const b = g.createRadialGradient(x - r * .38, y - r * .45, r * .02, x, y, r);
+    b.addColorStop(0, '#ffffff'); b.addColorStop(.1, c0); b.addColorStop(.55, c1); b.addColorStop(1, c2);
+    g.fillStyle = b; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    const rim = g.createRadialGradient(x + r * .35, y + r * .45, r * .1, x, y, r); rim.addColorStop(.75, 'rgba(255,255,255,0)'); rim.addColorStop(1, 'rgba(255,255,255,.22)'); g.fillStyle = rim; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  }
+  // tiap desain: nama, warna contoh (untuk tombol), warna teks, gambar latar, tata letak quote
+  const D = [
+    { id: 'aurora', name: 'Aurora', ink: '#211c26', mut: 'rgba(33,28,38,.55)', acc: '#7a5cc4', dark: false, align: 'left', w: 600, y: 1000, card: true,
+      bg(g) { g.fillStyle = '#f5f1ec'; g.fillRect(0, 0, W, H); blob(g, 260, 420, 620, 'rgba(255,170,130,.85)'); blob(g, 860, 300, 560, 'rgba(186,164,255,.85)'); blob(g, 700, 900, 560, 'rgba(150,224,200,.7)'); blob(g, 180, 1500, 640, 'rgba(255,205,150,.55)'); blob(g, 960, 1700, 560, 'rgba(186,164,255,.5)'); } },
+    { id: 'noir', name: 'Noir', ink: '#f4efe6', mut: 'rgba(244,239,230,.5)', acc: '#d8b373', dark: true, align: 'center', w: 300, y: 1230,
+      bg(g) { const b = g.createRadialGradient(540, 520, 0, 540, 640, 1300); b.addColorStop(0, '#2a2318'); b.addColorStop(.5, '#0f0d0a'); b.addColorStop(1, '#050505'); g.fillStyle = b; g.fillRect(0, 0, W, H);
+        blob(g, 540, 520, 700, 'rgba(216,179,115,.16)'); g.fillStyle = lin(g, 860, 900, [[0, 'rgba(216,179,115,0)'], [1, 'rgba(216,179,115,.0)']]);
+        pearl(g, 540, 520, 300, '#fff2cf', '#d8b373', '#3a2a10', 'rgba(0,0,0,.75)');
+        g.strokeStyle = 'rgba(216,179,115,.35)'; g.lineWidth = 1.5; g.strokeRect(44, 44, W - 88, H - 88); } },
+    { id: 'senja', name: 'Senja', ink: '#3a2626', mut: 'rgba(58,38,38,.55)', acc: '#c2614f', dark: false, align: 'center', w: 600, y: 1420,
+      bg(g) { g.fillStyle = '#f1e7dc'; g.fillRect(0, 0, W, H);
+        const x = 210, w = 660, top = 200, bot = 1080, hz = 830; g.save(); g.beginPath(); g.moveTo(x, bot); g.lineTo(x, top + w / 2); g.arc(x + w / 2, top + w / 2, w / 2, Math.PI, 0); g.lineTo(x + w, bot); g.closePath(); g.clip();
+        g.fillStyle = lin(g, top, hz, [[0, '#f7cfa8'], [.55, '#f19a7a'], [1, '#d9687a']]); g.fillRect(x, top, w, hz - top);
+        blob(g, 540, 760, 260, 'rgba(255,240,215,.75)'); g.fillStyle = '#fff1dc'; g.beginPath(); g.arc(540, 790, 96, 0, TAU); g.fill();
+        g.fillStyle = lin(g, hz, bot, [[0, '#b45d78'], [1, '#6e3f63']]); g.fillRect(x, hz, w, bot - hz);
+        g.fillStyle = 'rgba(255,236,210,.55)'; for (let k = 0; k < 7; k++) { const ww = 160 - k * 18, yy = hz + 18 + k * 30; g.fillRect(540 - ww / 2, yy, ww, 5); }
+        g.restore(); g.strokeStyle = 'rgba(58,38,38,.18)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x - 18, bot + 18); g.lineTo(x - 18, top + w / 2); g.arc(x + w / 2, top + w / 2, w / 2 + 18, Math.PI, 0); g.lineTo(x + w + 18, bot + 18); g.stroke(); } },
+    { id: 'mono', name: 'Mono', ink: '#121212', mut: 'rgba(18,18,18,.5)', acc: '#121212', dark: false, align: 'left', w: 700, y: 1380, bar: true,
+      bg(g) { g.fillStyle = '#f2f0eb'; g.fillRect(0, 0, W, H); g.fillStyle = '#cbc4b6'; font(g, 800, 460); sp(g, '-28px'); g.textAlign = 'left'; g.fillText('20', 70, 560); g.fillText('27', 70, 960); sp(g, '0px'); } },
+    { id: 'bulan', name: 'Bulan', ink: '#eef1f8', mut: 'rgba(238,241,248,.55)', acc: '#c9d6f0', dark: true, align: 'center', w: 300, y: 1060,
+      bg(g) { g.fillStyle = lin(g, 0, H, [[0, '#070b16'], [.55, '#141c34'], [1, '#2b2e52']]); g.fillRect(0, 0, W, H);
+        let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+        for (let k = 0; k < 140; k++) { const x = r() * W, y = r() * 1400, z = r(); g.fillStyle = 'rgba(238,241,248,' + (.25 + .6 * z) + ')'; g.beginPath(); g.arc(x, y, .8 + 2.2 * z * z, 0, TAU); g.fill(); if (z > .93) blob(g, x, y, 22, 'rgba(201,214,240,.35)'); }
+        blob(g, 700, 430, 330, 'rgba(201,214,240,.22)');
+        const m = document.createElement('canvas'); m.width = m.height = 320; const mg = m.getContext('2d');
+        if (mg) { const mb = mg.createRadialGradient(130, 130, 10, 160, 160, 150); mb.addColorStop(0, '#fffdf4'); mb.addColorStop(1, '#e6e2d2'); mg.fillStyle = mb; mg.beginPath(); mg.arc(160, 160, 140, 0, TAU); mg.fill(); mg.globalCompositeOperation = 'destination-out'; mg.beginPath(); mg.arc(222, 118, 126, 0, TAU); mg.fill(); g.drawImage(m, 540, 270); }
+        g.fillStyle = '#121a30'; g.beginPath(); g.moveTo(0, 1560); g.bezierCurveTo(260, 1440, 420, 1520, 600, 1470); g.bezierCurveTo(800, 1410, 940, 1480, W, 1440); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+        g.fillStyle = '#0b1122'; g.beginPath(); g.moveTo(0, 1660); g.bezierCurveTo(300, 1580, 520, 1650, 760, 1600); g.bezierCurveTo(900, 1570, 1000, 1600, W, 1590); g.lineTo(W, H); g.lineTo(0, H); g.fill(); } },
+    { id: 'sage', name: 'Sage', ink: '#22301f', mut: 'rgba(34,48,31,.55)', acc: '#5d7550', dark: false, align: 'center', w: 500, y: 1360,
+      bg(g) { g.fillStyle = lin(g, 0, H, [[0, '#edf0e6'], [1, '#e1e7d8']]); g.fillRect(0, 0, W, H); g.fillStyle = '#d3dcc6'; g.beginPath(); g.arc(540, 600, 380, 0, TAU); g.fill();
+        g.strokeStyle = '#5d7550'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(540, 1000); g.bezierCurveTo(520, 820, 580, 640, 540, 330); g.stroke();
+        const leaf = (x, y, a, l) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = 'rgba(93,117,80,.85)'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(l * .5, -l * .28, l, 0); g.quadraticCurveTo(l * .5, l * .28, 0, 0); g.fill(); g.strokeStyle = 'rgba(237,240,230,.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(4, 0); g.lineTo(l * .85, 0); g.stroke(); g.restore(); };
+        [[548, 880, -.5, 150], [536, 820, -2.7, 140], [553, 720, -.7, 160], [540, 650, -2.5, 150], [552, 560, -.9, 130], [544, 490, -2.3, 120], [541, 420, -1.2, 95], [540, 400, -1.9, 90]].forEach(p => leaf(...p)); } },
+    { id: 'rose', name: 'Rosé', ink: '#3b2426', mut: 'rgba(59,36,38,.55)', acc: '#b4625e', dark: false, align: 'center', w: 500, y: 1240,
+      bg(g) { g.fillStyle = lin(g, 0, H, [[0, '#fbf2f0'], [1, '#f0dcd8']]); g.fillRect(0, 0, W, H); blob(g, 540, 560, 560, 'rgba(240,190,184,.45)');
+        pearl(g, 470, 560, 210, '#ffe9e6', '#eab3ad', '#a65e5c', 'rgba(120,60,60,.28)'); pearl(g, 700, 720, 110, '#fff1ee', '#efc0ba', '#a8625f', 'rgba(120,60,60,.22)'); pearl(g, 330, 790, 62, '#fff4f2', '#f0c6c0', '#a8625f', 'rgba(120,60,60,.2)');
+        g.strokeStyle = 'rgba(180,98,94,.3)'; g.lineWidth = 1.5; g.strokeRect(44, 44, W - 88, H - 88); g.strokeRect(56, 56, W - 112, H - 112); } }
+  ];
+  function chrome(g, d, o, idx) {
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillStyle = d.ink; font(g, 800, 36); sp(g, '-0.5px'); g.fillText('MyWish', X, 142); const mw = g.measureText('MyWish ').width; g.fillStyle = d.acc; g.fillText('2027', X + mw, 142); sp(g, '4px'); g.fillStyle = d.mut; font(g, 600, 22); g.textAlign = 'right'; g.fillText('N\u00ba ' + String(idx + 1).padStart(2, '0'), W - X, 138); sp(g, '0px');
+    g.fillStyle = d.acc === '#121212' ? d.ink : d.acc; font(g, 700, 26); g.textAlign = 'left'; g.fillText('@hansvierz', X, H - 140);
+    g.fillStyle = d.mut; font(g, 500, 22); g.textAlign = 'right'; g.fillText('hansvier.github.io/mywish2027', W - X, H - 140);
+    g.textAlign = 'center'; font(g, 500, 20); const a = 'Made with love & grace by ', b = 'reiv', c = ' \u00b7 2026'; const aw = g.measureText(a).width, cw = g.measureText(c).width; font(g, 800, 20); const bw = g.measureText(b).width; let x = W / 2 - (aw + bw + cw) / 2; g.textAlign = 'left';
+    font(g, 500, 20); g.fillText(a, x, H - 92); font(g, 800, 20); g.fillStyle = d.ink; g.fillText(b, x + aw, H - 92); font(g, 500, 20); g.fillStyle = d.mut; g.fillText(c, x + aw + bw, H - 92);
+  }
+  function quote(g, d, o) {
+    const qq = Q[o.quote % Q.length], en = o.lang === 'en', q = qq[en ? 1 : 0], src = qq[en ? 3 : 2];
+    const left = d.align === 'left', maxw = d.card ? W - 2 * X - 140 : W - 2 * X - (left ? 40 : 60);
+    let fs = d.w <= 300 ? 74 : 70; font(g, d.w, fs); let ls = wrap(g, q, maxw);
+    while (ls.length > 4 && fs > 44) { fs -= 4; font(g, d.w, fs); ls = wrap(g, q, maxw); }
+    const lh = Math.round(fs * 1.3), extra = (o.to ? 70 : 0), blockH = ls.length * lh + (src ? 70 : 0) + (o.from ? 56 : 0);
+    let y = d.y - blockH / 2 + extra / 2; const x = left ? X + (d.card ? 70 : 0) : W / 2;
+    if (d.card) { const top = y - fs - 90 - extra, h = blockH + fs + 160 + extra; g.save(); g.shadowColor = 'rgba(60,40,80,.12)'; g.shadowBlur = 60; g.shadowOffsetY = 20; g.fillStyle = 'rgba(255,255,255,.42)'; rr(g, X, top, W - 2 * X, h, 44); g.fill(); g.restore(); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 2; rr(g, X, top, W - 2 * X, h, 44); g.stroke(); }
+    g.textAlign = left ? 'left' : 'center';
+    if (d.bar) { g.fillStyle = d.ink; g.fillRect(X, y - fs - (o.to ? 110 : 60), 90, 8); }
+    if (o.to) { g.fillStyle = d.acc === '#121212' ? d.mut : d.acc; font(g, 600, 24); sp(g, '5px'); g.fillText((en ? 'FOR ' : 'UNTUK ') + o.to.toUpperCase(), x, y - fs - 40); sp(g, '0px'); }
+    g.fillStyle = d.ink; font(g, d.w, fs); sp(g, d.w >= 600 ? '-1px' : '0px'); for (const l of ls) { g.fillText(l, x, y); y += lh; } sp(g, '0px');
+    if (src) { g.fillStyle = d.mut; font(g, 500, 26); g.fillText('\u2014 ' + src, x, y + 20); y += 70; }
+    if (o.from) { g.fillStyle = d.acc === '#121212' ? d.ink : d.acc; font(g, 600, 26); g.fillText((en ? 'from ' : 'dari ') + o.from, x, y + 26); }
   }
   async function draw(cv, o) {
     const g = cv.getContext && cv.getContext('2d'); if (!g) return;
-    try { await Promise.all(['500', '600', '800'].map(w => document.fonts.load(w + ' 40px "Plus Jakarta Sans"'))); } catch (e) {}
-    cv.width = W; cv.height = H;
-    const d = D[o.design % D.length], qq = Q[o.quote % Q.length], en = o.lang === 'en', q = qq[en ? 1 : 0], src = qq[en ? 3 : 2];
-    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, d.bg[0]); bg.addColorStop(1, d.bg[1]); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    deco(g, d); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    g.fillStyle = d.mut; g.font = '600 24px ' + FONT; g.fillText('MyWish 2027', W / 2, 150);
-    let fs = 70; g.font = '500 ' + fs + 'px ' + FONT; let ls = wrap(g, q, W - 2 * X);
-    while (ls.length > 4 && fs > 40) { fs -= 4; g.font = '500 ' + fs + 'px ' + FONT; ls = wrap(g, q, W - 2 * X); }
-    const lh = Math.round(fs * 1.36); let y = 1040 - (ls.length * lh) / 2 + fs;
-    if (o.to) { g.fillStyle = d.acc; g.font = '600 26px ' + FONT; g.fillText((o.lang === 'en' ? 'FOR ' : 'UNTUK ') + o.to.toUpperCase(), W / 2, y - fs - 60); g.font = '500 ' + fs + 'px ' + FONT; }
-    g.fillStyle = d.ink; for (const l of ls) { g.fillText(l, W / 2, y); y += lh; }
-    g.fillStyle = d.acc; g.fillRect(W / 2 - 28, y + 6, 56, 3);
-    if (src) { g.fillStyle = d.mut; g.font = '500 26px ' + FONT; g.fillText(src, W / 2, y + 74); y += 50; }
-    if (o.from) { g.fillStyle = d.acc; g.font = '600 28px ' + FONT; g.fillText((en ? 'from ' : 'dari ') + o.from, W / 2, y + 110); }
-    g.fillStyle = d.acc; g.font = '600 26px ' + FONT; g.fillText('@hansvierz', W / 2, H - 290);
-    g.fillStyle = d.rule; g.fillRect(X, H - 170, W - 2 * X, 2);
-    g.textAlign = 'left'; g.font = '500 22px ' + FONT; g.fillStyle = d.mut; const a = 'Made with love & grace by '; g.fillText(a, X, H - 120);
-    const aw = g.measureText(a).width; g.font = '800 22px ' + FONT; g.fillStyle = d.ink; g.fillText('reiv', X + aw, H - 120);
-    const rw = g.measureText('reiv').width; g.font = '500 22px ' + FONT; g.fillStyle = d.mut; g.fillText(' \u00b7 2026', X + aw + rw, H - 120);
-    g.textAlign = 'right'; g.fillText('hansvier.github.io/mywish2027', W - X, H - 120); g.textAlign = 'left';
+    try { await Promise.all(['300', '500', '600', '700', '800'].map(w => document.fonts.load(w + ' 40px "Plus Jakarta Sans"'))); } catch (e) {}
+    cv.width = W; cv.height = H; const d = D[o.design % D.length];
+    g.save(); d.bg(g); g.restore(); grain(g, d.dark ? .07 : .09); quote(g, d, o); chrome(g, d, o, o.quote % Q.length);
+  }
+  async function thumb(cv, k) {
+    const g = cv.getContext && cv.getContext('2d'); if (!g) return; const s = cv.width / W; g.save(); g.scale(s, s); D[k].bg(g); g.restore();
   }
   const pick = (n, not) => { let k = Math.floor(Math.random() * n); if (n > 1 && k === not) k = (k + 1 + Math.floor(Math.random() * (n - 1))) % n; return k; };
   const text = (o) => { const e = o.lang === 'en', q = Q[o.quote % Q.length], s = q[e ? 3 : 2]; return '\u201c' + q[e ? 1 : 0] + '\u201d' + (s ? ' \u2014 ' + s : ''); };
-  // UI bersama: pilihan desain, acak quote, ID/EN, simpan, bagikan
+  // UI bersama: pilihan desain (gambar mini), acak quote, ID/EN, simpan, bagikan
   function mount(root, opts) {
     const st = { design: pick(D.length), quote: pick(Q.length), lang: opts.lang || 'id' };
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -575,17 +613,16 @@ const MWCard = (() => {
       '<div class="mwrow"><button type="button" class="btn p mwsh">Bagikan ke WhatsApp</button><a class="btn mwdl" download="mywish-2027.png">Simpan gambar</a></div>' +
       '<p class="mwnote" aria-live="polite">' + (opts.note || '') + '</p>';
     const $ = s => root.querySelector(s), img = $('.mwimg'), dl = $('.mwdl'), des = $('.mwdes'), note = $('.mwnote');
-    D.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mwsw'; b.title = d.name; b.setAttribute('aria-label', 'Desain ' + d.name); b.style.background = 'linear-gradient(160deg,' + d.bg[0] + ',' + d.bg[1] + ')'; b.innerHTML = '<i style="background:' + d.acc + '"></i><span>' + d.name + '</span>'; b.addEventListener('click', e => { e.stopPropagation(); st.design = k; render(); }); des.append(b); });
-    let blob = null, busy = null;
+    D.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mwsw'; b.title = d.name; b.setAttribute('aria-label', 'Desain ' + d.name); const t = document.createElement('canvas'); t.width = 108; t.height = 192; b.append(t); const sp = document.createElement('span'); sp.textContent = d.name; b.append(sp); try { thumb(t, k); } catch (e) {} b.addEventListener('click', e => { e.stopPropagation(); st.design = k; go(); }); des.append(b); });
+    let blob = null;
     async function render() {
       des.querySelectorAll('.mwsw').forEach((b, k) => b.setAttribute('aria-pressed', String(k === st.design)));
       $('.mwl').textContent = st.lang === 'en' ? 'ID' : 'EN';
-      const p = Object.assign({}, st, opts.extra ? opts.extra() : {});
-      await draw(cv, p);
+      await draw(cv, Object.assign({}, st, opts.extra ? opts.extra() : {}));
       try { const u = cv.toDataURL('image/png'); img.src = u; dl.href = u; } catch (e) {}
       blob = await new Promise(r => { try { cv.toBlob(r, 'image/png'); } catch (e) { r(null); } });
     }
-    const go = () => { busy = render(); return busy; };
+    const go = () => render();
     $('.mwq').addEventListener('click', e => { e.stopPropagation(); st.quote = pick(Q.length, st.quote); go(); });
     $('.mwl').addEventListener('click', e => { e.stopPropagation(); st.lang = st.lang === 'en' ? 'id' : 'en'; go(); });
     dl.addEventListener('click', e => e.stopPropagation());
@@ -598,9 +635,9 @@ const MWCard = (() => {
       window.open(opts.waHref ? opts.waHref() : 'https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
     });
     go();
-    return { redraw: () => { clearTimeout(mount.t); mount.t = setTimeout(go, 250); }, state: st };
+    let tm = null; return { redraw: () => { clearTimeout(tm); tm = setTimeout(go, 250); }, state: st };
   }
-  return { draw, mount, designs: D, quotes: Q };
+  return { draw, thumb, mount, designs: D, quotes: Q };
 })();
 
 const sheet = $('sheet'); let mw = null, lastFocus = null;
