@@ -128,19 +128,19 @@ const ST = [['hangat', 'Hangat'], ['singkat', 'Singkat'], ['doa', 'Doa']];
 let S = 'Hans';
 const T = {
   umum: {
-    hangat: n => `Hai, ${n || 'kamu'}!\n\nSelamat Tahun Baru 2027!\n\nAku bikin ucapan kecil buat kamu. Kalau ada hal yang ingin kamu doakan tahun ini, aku mau ikut mendoakannya.\n\nBuka di HP, ya \u2728\n{link}\n\n\u2014 ${S}`,
-    singkat: n => `Hai${n ? ' ' + n : ''}, selamat tahun baru 2027! Ada ucapan kecil dari aku:\n{link}\n\n\u2014 ${S}`,
-    doa: n => `Hai${n ? ', ' + n : ''},\n\nSelamat Tahun Baru 2027. Tuhan memberkati langkahmu tahun ini.\n\nAku bikin ucapan kecil, dan aku mau ikut mendoakan hal yang kamu harapkan. Buka di sini, ya:\n{link}\n\n\u2014 ${S}`
+    hangat: n => `Hai, ${n || 'kamu'}!\n\n*Selamat Tahun Baru 2027!*\n\nAku bikin ucapan kecil buat kamu. Kalau ada hal yang ingin kamu doakan tahun ini, aku mau ikut mendoakannya.\n\nBuka di HP, ya \u2728\n{link}\n\n\u2014 ${S}\n_via MyWish 2027_`,
+    singkat: n => `Hai${n ? ' ' + n : ''}, *selamat tahun baru 2027!* Ada ucapan kecil dari aku:\n{link}\n\n\u2014 ${S}\n_via MyWish 2027_`,
+    doa: n => `Hai${n ? ', ' + n : ''},\n\n*Selamat Tahun Baru 2027.* Tuhan memberkati langkahmu tahun ini.\n\nAku bikin ucapan kecil, dan aku mau ikut mendoakan hal yang kamu harapkan. Buka di sini, ya:\n{link}\n\n\u2014 ${S}\n_via MyWish 2027_`
   },
   pasangan: {
-    hangat: n => `Hai, ${n || 'Sayang'} \u{1F90D}\n\nSelamat Tahun Baru 2027!\n\nAku punya surat kecil dan satu ajakan buat kita berdua. Buka kalau kamu lagi santai, ya.\n\n{link}\n\n\u2014 ${S}`,
-    singkat: n => `${n || 'Sayang'}, ada surat kecil buat kamu. Buka pas lagi santai, ya \u{1F90D}\n{link}`,
-    doa: n => `Hai, ${n || 'Sayang'} \u{1F90D}\n\nSelamat Tahun Baru 2027. Aku berdoa Tuhan jaga kamu dan kita sepanjang tahun ini.\n\nAku punya surat kecil dan satu ajakan buat kita berdua:\n{link}\n\n\u2014 ${S}`
+    hangat: n => `Hai, ${n || 'Sayang'} \u{1F90D}\n\n*Selamat Tahun Baru 2027!*\n\nAku punya surat kecil dan satu ajakan buat kita berdua. Buka kalau kamu lagi santai, ya.\n\n{link}\n\n\u2014 ${S}\n_via MyWish 2027_`,
+    singkat: n => `${n || 'Sayang'}, ada surat kecil buat kamu. Buka pas lagi santai, ya \u{1F90D}\n{link}\n\n_via MyWish 2027_`,
+    doa: n => `Hai, ${n || 'Sayang'} \u{1F90D}\n\n*Selamat Tahun Baru 2027.* Aku berdoa Tuhan jaga kamu dan kita sepanjang tahun ini.\n\nAku punya surat kecil dan satu ajakan buat kita berdua:\n{link}\n\n\u2014 ${S}\n_via MyWish 2027_`
   },
   keluarga: {
-    hangat: n => `Halo, ${n || 'semuanya'}!\n\nSelamat Tahun Baru 2027!\n\nAda ucapan buat keluarga kita. Yuk, pilih satu kegiatan yang bisa kita lakukan bareng tahun ini.\n\n{link}\n\n\u2014 ${S}`,
-    singkat: n => `Selamat Tahun Baru 2027! Ada ucapan kecil buat keluarga kita:\n{link}\n\n\u2014 ${S}`,
-    doa: n => `Halo, ${n || 'semuanya'}!\n\nSelamat Tahun Baru 2027. Tuhan memberkati keluarga kita sepanjang tahun ini.\n\nAda ucapan kecil dari aku, dibuka ya:\n{link}\n\n\u2014 ${S}`
+    hangat: n => `Halo, ${n || 'semuanya'}!\n\n*Selamat Tahun Baru 2027!*\n\nAda ucapan buat keluarga kita. Yuk, pilih satu kegiatan yang bisa kita lakukan bareng tahun ini.\n\n{link}\n\n\u2014 ${S}\n_via MyWish 2027_`,
+    singkat: n => `*Selamat Tahun Baru 2027!* Ada ucapan kecil buat keluarga kita:\n{link}\n\n\u2014 ${S}\n_via MyWish 2027_`,
+    doa: n => `Halo, ${n || 'semuanya'}!\n\n*Selamat Tahun Baru 2027.* Tuhan memberkati keluarga kita sepanjang tahun ini.\n\nAda ucapan kecil dari aku, dibuka ya:\n{link}\n\n\u2014 ${S}\n_via MyWish 2027_`
   }
 };
 let v = 'umum', s = 'hangat', edited = false;

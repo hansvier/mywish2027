@@ -155,13 +155,21 @@ const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
 const picked = id => { const a = ans[id]; if (!a) return []; const out = []; a.sel.forEach(o => { if (o === S.write) { const t = a.text.trim(); if (t) out.push(t); } else out.push(o); }); return out; };
 const joinID = arr => arr.length < 2 ? (arr[0] || '') : arr.slice(0, -1).join(', ') + (arr.length > 2 ? ',' : '') + ' dan ' + arr[arr.length - 1];
 function replyText() {
-  const L = [S.reply.head.split('{dari}').join(dari)];
+  // pesan balasan rapi untuk WhatsApp: *tebal* untuk label, poin untuk tiap pilihan
+  const safe = s => s.replace(/[*_~`]/g, '').replace(/\s+/g, ' ').trim();
+  const L = ['*MyWish 2027*'];
+  if (name && name !== S.defaultName) L.push('Dari ' + safe(name));
+  L.push('', S.reply.head.split('{dari}').join(dari));
   S.reply.lines.forEach(([id, tpl]) => {
-    let v;
-    if (id === 'date') v = ans.date && ans.date.text ? fmtDate(ans.date.text) : '';
-    else { const a = ans[id]; v = joinID(picked(id).filter(o => o !== S.silent).map(o => a && a.sel.has(o) ? lower(o) : o)); }
-    if (v) { let line = tpl.replace('{x}', v); if (!/[.!?]$/.test(line)) line += '.'; L.push(line.replace(/\.\.$/, '.')); }
+    let items;
+    if (id === 'date') items = ans.date && ans.date.text ? [fmtDate(ans.date.text)] : [];
+    else { const a = ans[id]; items = picked(id).filter(o => o !== S.silent).map(o => a && a.sel.has(o) ? lower(o) : safe(o)).filter(Boolean); }
+    if (!items.length) return;
+    const label = tpl.split('{x}')[0].trim();
+    L.push('', '*' + label + '*');
+    items.forEach(x => L.push('\u2022 ' + x));
   });
+  L.push('', '_via MyWish 2027_');
   return L.join('\n');
 }
 function fmtDate(v) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return ''; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); try { return d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return v; } }
