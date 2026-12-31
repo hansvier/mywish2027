@@ -200,20 +200,25 @@ const Music = (() => {
     });
     g.connect(out);
   }
-  const ARP = [0, 1, 2, 3, 2, 1, 2, 1];
+  let SPB = 8, ARP = [0, 1, 2, 3, 2, 1, 2, 1], mel = null, melLen = 0;
+  function prep() {
+    SPB = P.steps || 8; ARP = P.arp || ARP;
+    if (P.melody) { mel = {}; let s = 0; P.melody.forEach(bar => bar.forEach(([n, len]) => { if (n) mel[s] = [n, len]; s += len; })); melLen = s; }
+  }
   function sched() {
     const e = 60 / P.bpm / 2;
     while (next < ac.currentTime + .7) {
-      const ch = P.chords[Math.floor(step / 8) % P.chords.length], s = step % 8, tones = ch.slice(1);
+      const ch = P.chords[Math.floor(step / SPB) % P.chords.length], s = step % SPB, tones = ch.slice(1);
       if (s === 0) note(ch[0], next, .15, 3.6);
-      if (s === 4) note(ch[0] + 7, next, .06, 2.4);
-      note(tones[ARP[s] % tones.length], next + (Math.random() - .5) * .012, s === 0 ? .075 : .05, 1.9);
-      if (step % 16 === 6 || step % 32 === 12) note(tones[tones.length - 1] + 12, next, .045, 2.6);
+      if (SPB === 8 && s === 4) note(ch[0] + 7, next, .06, 2.4);
+      note(tones[ARP[s] % tones.length], next + (Math.random() - .5) * .012, s === 0 ? .065 : .045, 1.9);
+      if (mel) { const x = mel[step % melLen]; if (x) note(x[0], next, .09, Math.max(1.8, x[1] * e * 2.2)); }
+      else if (step % 16 === 6 || step % 32 === 12) note(tones[tones.length - 1] + 12, next, .045, 2.6);
       next += e; step++;
     }
   }
   return {
-    start(ctx, conf) { if (on || !ctx) return; P = conf; setup(ctx); on = true; next = ac.currentTime + .15; sched(); timer = setInterval(sched, 160); },
+    start(ctx, conf) { if (on || !ctx) return; P = conf; prep(); setup(ctx); on = true; next = ac.currentTime + .15; sched(); timer = setInterval(sched, 160); },
     volume(v) { if (out) out.gain.setTargetAtTime(v, ac.currentTime, .8); }
   };
 })();
