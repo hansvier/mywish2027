@@ -91,6 +91,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .sign{font:600 18px "Plus Jakarta Sans",sans-serif;color:var(--acc);margin:18px 0 0}
 .credit{position:fixed;bottom:calc(2px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:11px;color:rgba(243,238,230,.34);z-index:6;text-decoration:none;padding:6px 10px;white-space:nowrap}
 .credit:hover{color:var(--mut)}
+/* banner pembuka */
+.hero{position:relative;height:min(300px,36vh);margin:0 auto 10px;max-width:22rem}
+.bw{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1}
+.ball{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffaf0 0,color-mix(in srgb,var(--acc) 55%,#fff) 9%,var(--acc) 34%,color-mix(in srgb,var(--acc) 45%,#000) 78%,color-mix(in srgb,var(--acc) 18%,#000) 100%);box-shadow:0 40px 60px -30px rgba(0,0,0,.7),0 0 80px color-mix(in srgb,var(--acc) 22%,transparent);opacity:0;animation:bin 1.4s cubic-bezier(.2,.7,.2,1) forwards,bfl 6s ease-in-out 1.4s infinite;transition:transform 1s cubic-bezier(.6,0,.2,1),opacity .8s}
+.ball.b2{--acc:#f3d39a}
+@keyframes bin{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes bfl{50%{transform:translateY(-8px)}}
+.hero.go .ball{animation:none;opacity:0;transform:scale(1.25)}
+.hero.go.orbit .ball{transform:translateX(var(--mx,0)) scale(1.2)}
+.hero.orbit .bw:first-child .ball{transition-delay:.05s}
+.kicker{font-size:13px;letter-spacing:.24em;color:var(--mut);margin:0 0 10px}
+.open{margin-top:26px}
+.wipe{position:fixed;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--acc);z-index:20;pointer-events:none;transform:scale(0);animation:wipe 1.1s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes wipe{55%{transform:scale(160);opacity:1}100%{transform:scale(160);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ball{animation:none;opacity:1}.wipe{display:none}}
 @media (prefers-reduced-motion:reduce){.ink,.rise{animation:none;opacity:1;transform:none}.orb::after{animation:none}}
 </style>
 </head>
@@ -219,18 +234,28 @@ const finish = box => { box.classList.add('done'); };
 
 const R = {
   envelope(sc, box) {
-    let d = lines(box, [sc.title], 'serif big', .3, 'h1');
-    const orb = mk('button', 'orb rise'); orb.type = 'button'; orb.setAttribute('aria-label', sc.hint || 'Mulai'); orb.style.animationDelay = (d - .2) + 's';
-    orb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    const st = mk('p', 'start rise'); st.textContent = sc.hint || 'Ketuk untuk mulai'; st.style.animationDelay = d + 's';
-    box.append(orb, st);
-    lines(box, [sc.sub], 'sub', d + .3);
+    const hero = mk('div', 'hero ' + (S.motif || ''));
+    const B = { city: [[50, 50, 62]], orbit: [[36, 52, 40, '18%'], [64, 46, 32, '-18%']], house: [[46, 54, 54], [76, 30, 20], [22, 30, 14]] }[S.motif] || [[50, 50, 60]];
+    B.forEach(([x, y, s, mx], k) => {
+      const w = mk('div', 'bw'); w.style.left = x + '%'; w.style.top = y + '%'; w.style.width = s + '%'; if (mx) w.style.setProperty('--mx', mx);
+      const b = mk('div', 'ball' + (k ? ' b2' : '')); b.style.animationDelay = (.15 + k * .2) + 's,' + (1.5 + k * .3) + 's'; w.append(b); hero.append(w);
+    });
+    box.append(hero);
+    const kk = mk('p', 'kicker rise'); kk.textContent = 'TAHUN BARU 2027'; kk.style.animationDelay = '.5s'; box.append(kk);
+    let d = lines(box, [sc.title], 'serif big', .7, 'h1');
+    lines(box, [sc.sub], 'sub', d - .1);
+    const go = mk('button', 'btn p open rise'); go.type = 'button'; go.textContent = sc.hint || 'Ketuk untuk mulai'; go.style.animationDelay = (d + .2) + 's';
+    box.append(go);
     hint.textContent = '';
     setReady(d * 1000 + 300, false);
     let opened = false;
-    const open = () => { if (opened) return; opened = true; audio(); bell(523.25); orb.classList.add('open'); hint.classList.remove('on'); later(next, reduce ? 300 : 700); };
-    orb.addEventListener('click', e => { e.stopPropagation(); open(); });
-    box.onTap = open;
+    const open = (x, y) => {
+      if (opened) return; opened = true; audio(); bell(523.25); hero.classList.add('go');
+      if (!reduce) { const r = go.getBoundingClientRect(), w = mk('div', 'wipe'); w.style.left = (x ?? r.left + r.width / 2) + 'px'; w.style.top = (y ?? r.top + r.height / 2) + 'px'; document.body.append(w); setTimeout(() => w.remove(), 1200); later(() => firework(W / 2, H * .25), 650); }
+      later(next, reduce ? 300 : 620);
+    };
+    go.addEventListener('click', e => { e.stopPropagation(); open(e.clientX || undefined, e.clientY || undefined); });
+    box.onTap = (x, y) => open(x, y);
   },
   text(sc, box) {
     const d = lines(box, sc.lines, 'serif big');
