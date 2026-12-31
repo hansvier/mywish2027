@@ -72,16 +72,21 @@ body.in .wrap{opacity:1;transform:none}
 .cardrow .btn{flex:1 1 0;justify-content:center}
 button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .credit{letter-spacing:.08em}.credit b{font-weight:800;color:var(--ink);letter-spacing:.04em}
-.mwimg{display:block;width:min(260px,62vw);aspect-ratio:9/16;margin:6px auto 0;border-radius:18px;border:1px solid var(--line);background:var(--card);object-fit:cover;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
-.mwdes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px auto 0;max-width:24rem}
-.mwsw{position:relative;width:54px;height:96px;border-radius:10px;border:1px solid var(--line);cursor:pointer;padding:0;overflow:visible;background:var(--card);transition:transform .2s,box-shadow .2s}
-.mwsw canvas{position:static;display:block;width:100%;height:100%;border-radius:9px}
-.mwsw span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:500 10px "Plus Jakarta Sans",sans-serif;color:var(--mut);white-space:nowrap}
-.mwsw[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);transform:translateY(-2px)}
-.mwrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
-.mwdes+.mwrow{margin-top:30px}
-.mwrow .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.mwnote{font-size:13px;color:var(--mut);margin:12px auto 0;max-width:22rem;text-align:center;text-wrap:balance}
+.mwimg{display:block;height:min(44vh,420px);height:min(44dvh,420px);width:auto;max-width:78vw;aspect-ratio:9/16;object-fit:cover;margin:8px auto 0;border-radius:18px;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
+.mwdes{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:16px -20px 0;padding:6px 20px 4px}
+.mwdes::-webkit-scrollbar{display:none}
+.mwdes>:first-child{margin-left:auto}.mwdes>:last-child{margin-right:auto}
+.mwsw{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;border:0;background:none;cursor:pointer;scroll-snap-align:center;-webkit-tap-highlight-color:transparent}
+.mwsw canvas{position:static;display:block;width:54px;height:96px;border-radius:11px;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.mwsw span{font:500 11px "Plus Jakarta Sans",sans-serif;color:var(--mut);white-space:nowrap}
+.mwsw[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);transform:translateY(-2px)}
+.mwsw[aria-pressed=true] span{color:var(--ink);font-weight:600}
+.mwrow{display:grid;gap:10px;width:min(340px,100%);margin:12px auto 0}
+.mwrow.r1{grid-template-columns:1fr 64px;margin-top:18px}
+.mwrow .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:0;padding:0 18px;border-radius:999px;font:500 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.mwrow .btn.p{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.mwrow .mwl{padding:0;font-weight:700;font-size:13px;letter-spacing:.06em}
+.mwnote{font-size:13px;color:var(--mut);margin:14px auto 0;max-width:22rem;text-align:center;text-wrap:balance}
 #lng{position:fixed;top:10px;right:58px;z-index:50;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:var(--mut);display:grid;place-items:center;cursor:pointer;font:700 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.06em}
 .seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
@@ -387,8 +392,8 @@ const MWCard = (() => {
     const L = opts.lang === 'en' ? { alt: 'MyWish quote card', des: 'Choose a design', d: 'Design ', q: 'Shuffle quote', l: 'Change quote language', sh: 'Share to WhatsApp', dl: 'Save image', no: "This phone can't share images directly. Save the image first, then attach it in WhatsApp." } : { alt: 'Kartu quote MyWish', des: 'Pilih desain', d: 'Desain ', q: 'Acak quote', l: 'Ganti bahasa quote', sh: 'Bagikan ke WhatsApp', dl: 'Simpan gambar', no: 'HP ini belum bisa membagikan gambar langsung. Simpan gambarnya dulu, lalu lampirkan di WhatsApp.' };
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     root.innerHTML = '<img class="mwimg" alt="' + L.alt + '"><div class="mwdes" role="group" aria-label="' + L.des + '"></div>' +
-      '<div class="mwrow"><button type="button" class="btn mwq">' + L.q + '</button><button type="button" class="btn mwl" aria-label="' + L.l + '">EN</button></div>' +
-      '<div class="mwrow"><button type="button" class="btn p mwsh">' + L.sh + '</button><a class="btn mwdl" download="mywish-2027.png">' + L.dl + '</a></div>' +
+      '<div class="mwrow r1"><button type="button" class="btn mwq">' + L.q + '</button><button type="button" class="btn mwl" aria-label="' + L.l + '">EN</button></div>' +
+      '<div class="mwrow r2"><button type="button" class="btn p mwsh">' + L.sh + '</button><a class="btn mwdl" download="mywish-2027.png">' + L.dl + '</a></div>' +
       '<p class="mwnote" aria-live="polite">' + (opts.note || '') + '</p>';
     const $ = s => root.querySelector(s), img = $('.mwimg'), dl = $('.mwdl'), des = $('.mwdes'), note = $('.mwnote');
     D.forEach((d, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mwsw'; b.title = d.name; b.setAttribute('aria-label', L.d + d.name); const t = document.createElement('canvas'); t.width = 108; t.height = 192; b.append(t); const sp = document.createElement('span'); sp.textContent = d.name; b.append(sp); try { thumb(t, k); } catch (e) {} b.addEventListener('click', e => { e.stopPropagation(); st.design = k; go(); }); des.append(b); });
