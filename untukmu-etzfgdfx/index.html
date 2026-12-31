@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Untukmu, sebelum 2027 datang</title>
+<meta name="claude:search" content="Halaman ucapan tahun baru 2027 yang dibuka dengan ketukan, adegan demi adegan. Warna polos dengan animasi cahaya three.js yang ringan, pertanyaan pilihan, doa sesuai jawaban, hitung mundur ke tengah malam, kembang api, dan tombol balas lewat WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#07040d">
+<meta name="description" content="Ketuk untuk mulai.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Untukmu, sebelum 2027 datang">
+<meta property="og:description" content="Ketuk untuk mulai.">
+<meta property="og:image" content="https://hansvier.github.io/mywish2027/untukmu-etzfgdfx/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://hansvier.github.io/mywish2027/untukmu-etzfgdfx/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="modulepreload" href="../vendor/three.module.min.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07040d;--acc:#ff9fbf;--ink:#f3eee6;--mut:rgba(243,238,230,.6);--line:rgba(243,238,230,.16);--card:rgba(243,238,230,.055);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+main{position:fixed;inset:0;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(64px + env(safe-area-inset-top)) 24px calc(64px + env(safe-area-inset-bottom));cursor:pointer;z-index:5}
+main>.scene{margin:auto}
+.scene{width:100%;max-width:30rem;text-align:center;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.scene.out{opacity:0;transform:translateY(-8px)}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+.big{font-size:clamp(32px,8.4vw,50px);line-height:1.1;margin:.18em 0;letter-spacing:-.01em}
+.mid{font-size:clamp(22px,5.8vw,29px);line-height:1.3;margin:.3em 0;color:rgba(243,238,230,.86)}
+.q{font-size:clamp(26px,6.8vw,38px);line-height:1.15;letter-spacing:-.005em}
+.pray{font-size:clamp(23px,6vw,31px);line-height:1.25;margin:.6em 0}
+.pray+.pray{border-top:1px solid var(--line);padding-top:.6em}
+.sub{font-size:14px;color:var(--mut);margin:1.2em auto 0;max-width:22rem;text-wrap:balance}
+.acc{font-style:italic;color:var(--acc)}
+.ink,.rise{opacity:0;transform:translateY(10px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.done .ink,.done .rise{animation:none;opacity:1;transform:none}
+#top{position:fixed;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 6px 0;display:flex;justify-content:space-between;align-items:center;z-index:6;pointer-events:none}
+#top>*{pointer-events:auto}
+#bar{position:absolute;left:64px;right:64px;top:calc(31px + env(safe-area-inset-top));display:flex;gap:4px;pointer-events:none}
+#bar i{flex:1;height:2px;border-radius:2px;background:var(--line);transition:background .8s}
+#bar i.on{background:var(--acc)}
+.ic{width:48px;height:48px;border:0;background:transparent;color:var(--mut);display:grid;place-items:center;cursor:pointer;border-radius:50%;transition:color .3s}
+.ic:hover{color:var(--ink)}
+.ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic[hidden]{display:grid;visibility:hidden}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#hint{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--mut);opacity:0;transition:opacity .8s;pointer-events:none;z-index:6}
+#hint.on{opacity:1}
+.orb{position:relative;width:84px;height:84px;margin:34px auto 6px;border-radius:50%;cursor:pointer;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--acc);transition:transform .5s cubic-bezier(.2,.7,.2,1),background .5s}
+.orb svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.orb::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);animation:ring 2.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.orb:hover{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.orb.open{transform:scale(.9);background:var(--acc);color:var(--bg)}
+.orb.open::after{animation:none;opacity:0}
+.start{font-size:13px;color:var(--mut);margin:14px 0 0}
+.lim{font-size:13px;color:var(--mut);margin:12px 0 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.chip{min-height:44px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:400 15px/1.3 Inter,sans-serif;cursor:pointer;transition:background .25s,border-color .25s,color .25s,opacity .25s,transform .25s;text-align:center}
+.chip:hover{border-color:color-mix(in srgb,var(--acc) 60%,transparent)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:500}
+.chip:disabled{opacity:.3;cursor:default}
+.own{display:block;width:min(340px,100%);margin:14px auto 0;min-height:50px;padding:12px 16px;border-radius:14px;border:1px solid var(--acc);background:var(--card);color:var(--ink);font:400 16px Inter,sans-serif}
+.own::placeholder{color:var(--mut)}
+.own:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
+.acts{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:22px}
+.btn{min-height:48px;padding:11px 24px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;transition:background .25s,border-color .25s,transform .2s}
+.btn:hover{border-color:var(--mut)}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.q2{border:0;color:var(--mut)}
+.datein{display:block;margin:22px auto 0;min-height:52px;padding:10px 18px;border-radius:14px;border:1px solid var(--acc);background:var(--card);color:var(--ink);font:400 17px Inter,sans-serif;color-scheme:dark}
+.clock{display:flex;justify-content:center;gap:10px;margin:22px 0 4px;font-variant-numeric:tabular-nums}
+.clock div{display:grid;justify-items:center;width:clamp(84px,25vw,110px);padding:14px 0 10px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.clock b{font:400 clamp(46px,13vw,64px)/1 "Instrument Serif",serif}
+.clock span{font-size:12px;color:var(--mut);margin-top:6px}
+.label{font-size:13px;color:var(--mut);margin:0 0 4px}
+.year{font:400 clamp(96px,30vw,170px)/.9 "Instrument Serif",serif;letter-spacing:-.03em;color:var(--acc)}
+.wa{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin:26px 0 0;padding:12px 26px;border-radius:999px;background:var(--acc);color:var(--bg);font:500 16px Inter,sans-serif;text-decoration:none;transition:transform .2s,filter .2s}
+.wa:hover{filter:brightness(1.06)}
+.wa:active{transform:scale(.97)}
+.wa svg{width:20px;height:20px;fill:currentColor}
+.sign{font:italic 400 24px "Instrument Serif",serif;color:var(--acc);margin:18px 0 0}
+.credit{position:fixed;bottom:calc(2px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:11px;color:rgba(243,238,230,.34);z-index:6;text-decoration:none;padding:6px 10px;white-space:nowrap}
+.credit:hover{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.ink,.rise{animation:none;opacity:1;transform:none}.orb::after{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas>
+<main id="stage" aria-live="polite"></main>
+<div id="top">
+  <button class="ic" id="back" type="button" aria-label="Kembali" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="bar" aria-hidden="true"></div>
+  <button class="ic" id="snd" type="button" aria-label="Suara"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+</div>
+<div id="hint"></div>
+<a class="credit" href="https://github.com/hansvier" target="_blank" rel="noopener">Developed with bless from reiv</a>
+<script id="story" type="application/json">{"defaultName": "Sayang", "heart": true, "palette": ["#ffb3cc", "#ffd9a0", "#f4efe6", "#ff86ad"], "scenes": [{"type": "envelope", "title": "Untuk *{nama}*", "sub": "Jawabanmu hanya dibuka di WhatsApp kalau kamu mengetuk tombol balas di akhir. Pertanyaan boleh dilewati.", "hint": "Ketuk untuk mulai"}, {"type": "question", "id": "momen", "q": "Kalau bisa mengulang satu momen kita di 2026, kamu mau kembali ke *momen apa*?", "max": 1, "options": ["Obrolan sebelum tidur", "Jalan berdua tanpa rencana", "Ketawa karena hal receh", "Duduk berdua tanpa perlu bicara", "Tulis sendiri…"]}, {"type": "text", "lines": ["Aku paling suka saat cerita lima menit kita berakhir jadi *obrolan berjam-jam*."]}, {"type": "question", "id": "disayang", "q": "Kapan kamu paling merasa *disayang* sama aku?", "max": 3, "options": ["Meluangkan waktu tanpa main HP", "Ingat hal kecil tentangku", "Menggenggam tanganku", "Bilang kamu bangga padaku", "Membantu tanpa diminta", "Tulis sendiri…"]}, {"type": "question", "id": "temani", "q": "Kalau harimu berat, kamu ingin aku *menemanimu* dengan cara apa?", "max": 1, "options": ["Dengarkan dulu", "Peluk aku", "Bantu cari jalan keluar", "Beri aku waktu sendiri", "Tanya dulu apa yang kubutuhkan", "Tulis sendiri…"]}, {"type": "question", "id": "sering", "q": "Apa yang kamu ingin aku lakukan *lebih sering*?", "max": 2, "options": ["Memberi kabar duluan", "Cerita tentang perasaanmu", "Merencanakan waktu berdua", "Menepati janji kecil", "Mendengarkan sampai selesai", "Tulis sendiri…"]}, {"type": "question", "id": "kejar", "q": "Tahun depan, apa yang ingin kamu kejar? Aku ingin ikut *mendukungmu*.", "max": 2, "options": ["Karier", "Pendidikan", "Kesehatan", "Tabungan", "Pertumbuhan iman", "Impian yang belum sempat kumulai", "Tulis sendiri…"]}, {"type": "question", "id": "dukungan", "q": "Dukungan seperti apa yang paling *berarti* buatmu?", "max": 2, "options": ["Menemani prosesnya", "Mengingatkanku saat ragu", "Memberiku ruang untuk mencoba", "Membantuku menyusun rencana", "Tulis sendiri…"]}, {"type": "question", "id": "kencan", "q": "Aku mau ngajak kamu *kencan pertama* kita di 2027. Kamu pengin kita ngapain?", "max": 1, "options": ["Cari sunset berdua", "Makan malam berdua", "Masak bareng", "Photobox lalu ngopi", "Kamu yang kasih kejutan", "Kita bahas nanti, ya", "Belum ingin bikin rencana", "Tulis sendiri…"]}, {"type": "date", "id": "date", "q": "Kalau kamu mau, pilih *tanggalnya*. Biar aku yang urus rencananya.", "when": "kencan", "unless": ["Kita bahas nanti, ya", "Belum ingin bikin rencana"]}, {"type": "question", "id": "usaha", "q": "Ada yang ingin kita *usahakan bersama* tahun ini?", "max": 3, "options": ["Lebih terbuka saat ada masalah", "Punya waktu rutin berdua", "Menabung untuk rencana bersama", "Berdoa bersama", "Pelan-pelan membicarakan masa depan", "Tulis sendiri…"]}, {"type": "text", "lines": ["Tuhan, jaga dia dalam setiap langkahnya.", "Ajari aku mendengarkan dan *mencintainya* dengan lebih baik."]}, {"type": "countdown", "before": [], "after": []}, {"type": "final", "title": "Selamat Tahun Baru, *Sayang*", "lines": ["Dari semua rencanaku tahun ini, yang paling kutunggu tetap waktu berdua sama kamu."], "sign": "justreiv"}], "motif": "orbit", "lanterns": true, "lanternsFrom": 11, "meetAt": 11, "glow": "rgba(255,110,160,.32)", "reply": {"head": "Sayang, makasih sudah mau dengar aku. Ini jawabanku buat kita 🤍", "lines": [["momen", "Aku kangen {x}."], ["disayang", "Aku merasa disayang saat kamu {x}."], ["temani", "Saat hariku berat, aku ingin kamu {x}."], ["sering", "Aku ingin kamu lebih sering {x}."], ["kejar", "Aku ingin fokus pada {x}."], ["dukungan", "Kamu bisa mendukungku dengan {x}."], ["kencan", "Untuk kencan pertama di 2027, pilihanku {x}."], ["date", "Tanggal yang cocok {x}."], ["usaha", "Harapanku untuk kita {x}."]]}, "prayers": {"Kesehatan": "Semoga Tuhan menjaga kesehatanmu dan memberi waktu yang cukup untuk beristirahat.", "Keluarga": "Semoga Tuhan menjaga keluargamu dan memberi kalian lebih banyak waktu bersama.", "Pekerjaan": "Semoga Tuhan membuka kesempatan kerja yang baik dan memberkati usahamu.", "Pendidikan": "Semoga Tuhan memberimu semangat belajar, terutama saat hasilnya belum terlihat.", "Keuangan": "Semoga Tuhan mencukupkan kebutuhanmu dan membantumu mengatur apa yang ada.", "Ketenangan hati": "Semoga Tuhan menenangkan hatimu saat banyak hal terasa di luar kendalimu.", "Pasangan hidup": "Semoga Tuhan menuntunmu mengenal seseorang yang bisa saling menghargai dan bertumbuh bersamamu.", "Pertumbuhan iman": "Semoga kamu semakin mengenal Tuhan lewat hal-hal sederhana setiap hari.", "Arah hidup": "Semoga Tuhan memberimu hikmat untuk memilih langkah berikutnya.", "Kekuatan menghadapi masalah": "Semoga Tuhan menguatkanmu dan menghadirkan orang yang bisa kamu andalkan.", "Cukup aku dan Tuhan yang tahu": "Semoga Tuhan menjawab doa yang kamu simpan dalam hati, pada waktu yang tepat."}, "silent": "Cukup aku dan Tuhan yang tahu", "write": "Tulis sendiri…", "wa": "6289653593933", "senderDefault": "Hans"}</script>
+<script>
+{
+const S = JSON.parse(document.getElementById('story').textContent);
+const $ = id => document.getElementById(id);
+const stage = $('stage'), hint = $('hint'), bar = $('bar'), back = $('back'), snd = $('snd');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NEWYEAR = Date.UTC(2026, 11, 31, 17, 0, 0); // 1 Jan 2027 pukul 00:00 WIB
+const ACC = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim();
+
+// nama dari link (?to=Nama), selalu dipasang sebagai teks
+const clean = s => (s || '').replace(/[\u0000-\u001f\u007f<>{}*]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+let name = '';
+try { name = clean(new URLSearchParams(location.search).get('to')); } catch (e) {}
+if (!name) name = S.defaultName;
+// pengirim dari link (?from=Nama&wa=62xxx); tanpa itu, balasan ke pembuat web
+let from = '', waTo = S.wa || '';
+try {
+  const q = new URLSearchParams(location.search);
+  from = clean(q.get('from')).slice(0, 30);
+  let w = (q.get('wa') || '').replace(/\D/g, ''); if (w.startsWith('0')) w = '62' + w.slice(1); else if (w.startsWith('8')) w = '62' + w;
+  if (w.length >= 9 && w.length <= 15) waTo = w;
+} catch (e) {}
+const guest = !!from;
+const dari = from || S.senderDefault || 'Hans';
+if (guest && S.alt) S.scenes.forEach(sc => { if (sc.options) sc.options = sc.options.map(o => S.alt[o] || o); });
+
+let i = 0, wish = '', ready = false, timers = [], tick = null, autoFw = null, dir = 1;
+// jawaban hanya disimpan di memori halaman ini; tidak dikirim ke mana pun kecuali lewat tombol WhatsApp
+const ans = {};
+const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+const picked = id => { const a = ans[id]; if (!a) return []; const out = []; a.sel.forEach(o => { if (o === S.write) { const t = a.text.trim(); if (t) out.push(t); } else out.push(o); }); return out; };
+const joinID = arr => arr.length < 2 ? (arr[0] || '') : arr.slice(0, -1).join(', ') + (arr.length > 2 ? ',' : '') + ' dan ' + arr[arr.length - 1];
+function replyText() {
+  const L = [S.reply.head.split('{dari}').join(dari)];
+  S.reply.lines.forEach(([id, tpl]) => {
+    let v;
+    if (id === 'date') v = ans.date && ans.date.text ? fmtDate(ans.date.text) : '';
+    else { const a = ans[id]; v = joinID(picked(id).filter(o => o !== S.silent).map(o => a && a.sel.has(o) ? lower(o) : o)); }
+    if (v) { let line = tpl.replace('{x}', v); if (!/[.!?]$/.test(line)) line += '.'; L.push(line.replace(/\.\.$/, '.')); }
+  });
+  return L.join('\n');
+}
+function fmtDate(v) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return ''; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); try { return d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return v; } }
+const waLink = () => 'https://wa.me/' + waTo + '?text=' + encodeURIComponent(replyText());
+const shown = sc => {
+  if (sc.type === 'date') { const k = picked(sc.when); return k.length > 0 && !k.some(o => sc.unless.includes(o)); }
+  if (sc.type === 'prayers') return picked(sc.from).some(o => S.prayers[o]);
+  return true;
+};
+const N = S.scenes.length;
+const fill = t => t.split('{nama}').join(name).split('{harapan}').join(wish || S.defaultWish || '');
+const later = (f, ms) => timers.push(setTimeout(f, ms));
+const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+
+// satu baris teks; *kata* = miring berwarna aksen
+function line(tag, cls, text, delay) {
+  const e = mk(tag, cls + ' ink'); let on = false;
+  fill(text).split('*').forEach(part => { if (part) { if (on) { const s = mk('span', 'acc'); s.textContent = part; e.append(s); } else e.append(part); } on = !on; });
+  e.style.animationDelay = delay.toFixed(2) + 's'; return e;
+}
+function lines(box, arr, cls, start, tag) {
+  let d = start ?? .3;
+  arr.forEach(t => { box.append(line(tag || 'p', cls, t, d)); d += .6; });
+  return d + .45;
+}
+
+
+bar.innerHTML = S.scenes.map(() => '<i></i>').join('');
+
+let W = innerWidth, H = innerHeight;
+addEventListener('resize', () => { W = innerWidth; H = innerHeight; });
+const rnd = (a, b) => a + Math.random() * (b - a);
+let ac = null, muted = false;
+try { muted = localStorage.getItem('ucapan.mute') === '1'; } catch (e) {}
+const setSnd = () => { snd.querySelector('.w').style.opacity = muted ? 0 : 1; snd.setAttribute('aria-pressed', String(!muted)); snd.setAttribute('aria-label', muted ? 'Nyalakan suara' : 'Matikan suara'); };
+setSnd();
+function audio() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume().catch(() => {}); }
+function boom() {
+  if (!ac || muted) return;
+  const len = ac.sampleRate * 1.4, b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+  for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 5);
+  const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = b; f.type = 'lowpass'; f.frequency.value = rnd(280, 520); g.gain.value = .26;
+  src.connect(f); f.connect(g); g.connect(ac.destination); src.start();
+}
+function bell(fr) {
+  if (!ac || muted) return;
+  const t = ac.currentTime;
+  [1, 2.01].forEach((m, k) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = fr * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.035 / (k + 1), t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + 1.2); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 1.3); });
+}
+snd.addEventListener('click', e => { e.stopPropagation(); muted = !muted; try { localStorage.setItem('ucapan.mute', muted ? '1' : '0'); } catch (x) {} audio(); setSnd(); });
+window.onBoom = boom;
+const firework = (x, y) => { if (window.FX3) window.FX3.firework(x, y); };
+
+// ---------- adegan ----------
+function setReady(ms, show = true) { ready = false; hint.classList.remove('on'); later(() => { ready = true; if (show) hint.classList.add('on'); }, reduce ? 150 : ms); }
+function stopAll() { timers.forEach(clearTimeout); timers = []; clearInterval(tick); clearInterval(autoFw); tick = autoFw = null; }
+function go(n) {
+  if (n < 0 || n >= N) return;
+  dir = n >= i ? 1 : -1;
+  while (n > 0 && n < N - 1 && !shown(S.scenes[n])) n += dir;
+  stopAll(); i = n; ready = false; hint.classList.remove('on');
+  [...bar.children].forEach((b, k) => b.classList.toggle('on', k <= i));
+  back.hidden = i === 0;
+  window.FXstate = { p: i / (N - 1), i }; if (window.FX3) window.FX3.progress(i / (N - 1), i);
+  const old = stage.firstElementChild;
+  const draw = () => { stage.textContent = ''; const sc = S.scenes[i]; const box = mk('div', 'scene'); stage.append(box); R[sc.type](sc, box); };
+  if (old && !reduce) { old.classList.add('out'); later(draw, 560); } else draw();
+}
+const next = () => go(i + 1);
+const finish = box => { box.classList.add('done'); };
+
+const R = {
+  envelope(sc, box) {
+    let d = lines(box, [sc.title], 'serif big', .3, 'h1');
+    const orb = mk('button', 'orb rise'); orb.type = 'button'; orb.setAttribute('aria-label', sc.hint || 'Mulai'); orb.style.animationDelay = (d - .2) + 's';
+    orb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const st = mk('p', 'start rise'); st.textContent = sc.hint || 'Ketuk untuk mulai'; st.style.animationDelay = d + 's';
+    box.append(orb, st);
+    lines(box, [sc.sub], 'sub', d + .3);
+    hint.textContent = '';
+    setReady(d * 1000 + 300, false);
+    let opened = false;
+    const open = () => { if (opened) return; opened = true; audio(); bell(523.25); orb.classList.add('open'); hint.classList.remove('on'); later(next, reduce ? 300 : 700); };
+    orb.addEventListener('click', e => { e.stopPropagation(); open(); });
+    box.onTap = open;
+  },
+  text(sc, box) {
+    const d = lines(box, sc.lines, 'serif big');
+    hint.textContent = 'Ketuk untuk lanjut';
+    setReady(d * 1000);
+    box.onTap = () => { if (ready) next(); else { finish(box); stopAll(); ready = true; hint.classList.add('on'); } };
+  },
+  choice(sc, box) {
+    const d = lines(box, [sc.q], 'serif big');
+    const wrap = mk('div', 'opts');
+    sc.options.forEach((o, k) => {
+      const b = mk('button', 'opt rise'); b.type = 'button'; b.textContent = fill(o); b.style.animationDelay = (d - .5 + k * .12) + 's';
+      b.addEventListener('click', e => {
+        e.stopPropagation(); if (wrap.classList.contains('picked')) return;
+        wish = o; b.classList.add('sel'); wrap.classList.add('picked'); audio(); bell(659.25);
+        later(next, 1900);
+      });
+      wrap.append(b);
+    });
+    box.append(wrap);
+    hint.textContent = 'Pilih satu';
+    setReady(d * 1000 + 400);
+    box.onTap = () => finish(box);
+  },
+  stars(sc, box) {
+    const d = lines(box, [sc.intro], 'serif big');
+    const sky = mk('div', 'sky rise'); sky.style.animationDelay = (d - .4) + 's';
+    const pts = S.shape, ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none');
+    const path = document.createElementNS(ns, 'path'); path.setAttribute('vector-effect', 'non-scaling-stroke');
+    path.setAttribute('d', 'M50 30 C56 10 90 8 94 34 C97 54 70 72 50 90 C30 72 3 54 6 34 C10 8 44 10 50 30 Z');
+    svg.append(path); sky.append(svg);
+    const cap = mk('div', 'cap'); const lit = new Set();
+    const say = t => { cap.textContent = ''; cap.append(line('p', 'serif big cap', t, 0)); };
+    pts.forEach((p, k) => {
+      const b = mk('button', 'star'); b.type = 'button'; b.style.left = p[0] + '%'; b.style.top = p[1] + '%'; b.setAttribute('aria-label', 'Bintang ' + (k + 1));
+      b.addEventListener('click', e => {
+        e.stopPropagation(); if (lit.has(k)) return; audio(); bell([523.25, 587.33, 659.25, 783.99, 880, 1046.5][lit.size % 6]);
+        b.classList.add('lit'); lit.add(k);
+        [k - 1, k + 1].map(q => (q + pts.length) % pts.length).forEach(q => {
+          if (!lit.has(q)) return; const a = pts[k], c = pts[q];
+          const l = document.createElementNS(ns, 'line'); l.setAttribute('vector-effect', 'non-scaling-stroke');
+          l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', c[0]); l.setAttribute('y2', c[1]);
+          l.style.setProperty('--len', Math.hypot((a[0] - c[0]) * 3, (a[1] - c[1]) * 3).toFixed(0)); svg.append(l);
+        });
+        say(sc.notes[k % sc.notes.length]);
+        if (lit.size === pts.length) {
+          later(() => { sky.classList.add('all'); say(sc.outro); bell(392); }, 2600);
+          setReady(4400);
+        }
+      });
+      sky.append(b);
+    });
+    box.append(sky, cap);
+    hint.textContent = 'Ketuk semua bintangnya';
+    later(() => hint.classList.add('on'), d * 1000);
+    box.onTap = () => { if (ready) next(); };
+  },
+  countdown(sc, box) {
+    const passed = () => Date.now() >= NEWYEAR;
+    const arr = passed() ? sc.after : sc.before;
+    const lab = mk('p', 'label rise'); lab.textContent = passed() ? 'Selamat datang, 2027' : 'Menuju 00.00 WIB'; lab.style.animationDelay = '.2s'; box.append(lab);
+    const d = arr.length ? lines(box, arr, 'serif big', .6) : 1.1;
+    const wrap = mk('div', 'rise'); wrap.style.animationDelay = (d - .4) + 's';
+    if (!passed()) {
+      wrap.innerHTML = '<div class="clock">' + ['jam', 'menit', 'detik'].map(u => '<div><b>00</b><span>' + u + '</span></div>').join('') + '</div>';
+      const bs = wrap.querySelectorAll('b'); let was = false;
+      const upd = () => {
+        const s = Math.floor(Math.max(0, NEWYEAR - Date.now()) / 1000), v = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60];
+        bs.forEach((b, k) => b.textContent = String(v[k]).padStart(2, '0'));
+        if (!was && passed()) { was = true; for (let k = 0; k < 9; k++) later(() => firework(), k * 420); }
+      };
+      upd(); tick = setInterval(upd, 1000);
+    } else { const y = mk('div', 'year'); y.textContent = '2027'; wrap.append(y); for (let k = 0; k < 5; k++) later(() => firework(), 600 + k * 650); }
+    const b = mk('button', 'btn p'); b.type = 'button'; b.textContent = sc.button || 'Lanjut'; b.style.marginTop = '24px';
+    b.addEventListener('click', e => { e.stopPropagation(); next(); });
+    wrap.append(mk('br'), b); box.append(wrap);
+    hint.textContent = 'Ketuk layar untuk kembang api';
+    later(() => hint.classList.add('on'), d * 1000);
+    box.onTap = (x, y) => { audio(); firework(x, Math.min(y, H * .45)); };
+  },
+  question(sc, box) {
+    const a = ans[sc.id] || (ans[sc.id] = { sel: new Set(), text: '' });
+    box.append(line('h2', 'serif q', sc.q, .2));
+    const d = .7;
+    const lim = mk('p', 'lim rise'); lim.textContent = sc.max === 1 ? 'Pilih satu' : 'Pilih maksimal ' + sc.max; lim.style.animationDelay = (d - .3) + 's'; box.append(lim);
+    const wrap = mk('div', 'chips'); const own = mk('input', 'own rise'); own.type = 'text'; own.maxLength = 80; own.placeholder = 'Tulis di sini'; own.value = a.text; own.setAttribute('aria-label', 'Jawaban sendiri');
+    own.addEventListener('input', () => { a.text = own.value; });
+    own.addEventListener('click', e => e.stopPropagation());
+    own.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); own.blur(); } });
+    const btns = [];
+    const sync = () => { const full = a.sel.size >= sc.max; btns.forEach(b => { const on = a.sel.has(b.dataset.o); b.setAttribute('aria-pressed', String(on)); b.disabled = full && !on && sc.max > 1; }); own.hidden = !a.sel.has(S.write); };
+    sc.options.forEach((o, k) => {
+      const b = mk('button', 'chip rise'); b.type = 'button'; b.textContent = o; b.dataset.o = o; b.style.animationDelay = (d + k * .035).toFixed(2) + 's';
+      b.addEventListener('click', e => {
+        e.stopPropagation(); audio();
+        if (a.sel.has(o)) a.sel.delete(o);
+        else { if (sc.max === 1) a.sel.clear(); if (a.sel.size < sc.max) { a.sel.add(o); bell(587.33 + a.sel.size * 70); } }
+        sync();
+        if (o === S.write && a.sel.has(o)) setTimeout(() => own.focus(), 50);
+        if (sc.max === 1 && a.sel.has(o) && o !== S.write) later(next, 650);
+      });
+      btns.push(b); wrap.append(b);
+    });
+    box.append(wrap, own);
+    const acts = mk('div', 'acts rise'); acts.style.animationDelay = (d + sc.options.length * .035 + .15).toFixed(2) + 's';
+    const sk = mk('button', 'btn q2'), nx = mk('button', 'btn p'); sk.type = nx.type = 'button'; sk.textContent = 'Lewati'; nx.textContent = 'Lanjut';
+    sk.addEventListener('click', e => { e.stopPropagation(); a.sel.clear(); a.text = ''; next(); });
+    nx.addEventListener('click', e => { e.stopPropagation(); next(); });
+    acts.append(sk, nx); box.append(acts);
+    sync(); hint.classList.remove('on');
+    box.onTap = () => finish(box);
+  },
+  prayers(sc, box) {
+    let d = .3;
+    picked(sc.from).filter(o => S.prayers[o]).forEach(o => { box.append(line('p', 'serif pray', S.prayers[o], d)); d += .7; });
+    hint.textContent = 'Ketuk untuk lanjut';
+    setReady(d * 1000 + 500);
+    box.onTap = () => { if (ready) next(); else { finish(box); stopAll(); ready = true; hint.classList.add('on'); } };
+  },
+  date(sc, box) {
+    const a = ans[sc.id] || (ans[sc.id] = { sel: new Set(), text: '' });
+    box.append(line('h2', 'serif q', sc.q, .2));
+    const inp = mk('input', 'datein rise'); inp.type = 'date'; inp.min = '2027-01-01'; inp.max = '2027-12-31'; inp.value = a.text; inp.style.animationDelay = '.6s'; inp.setAttribute('aria-label', 'Tanggal kencan di 2027');
+    inp.addEventListener('change', () => { a.text = inp.value >= '2027-01-01' && inp.value <= '2027-12-31' ? inp.value : ''; });
+    inp.addEventListener('click', e => e.stopPropagation());
+    const acts = mk('div', 'acts rise'); acts.style.animationDelay = '.8s';
+    const sk = mk('button', 'btn q2'), nx = mk('button', 'btn p'); sk.type = nx.type = 'button'; sk.textContent = 'Lewati'; nx.textContent = 'Lanjut';
+    sk.addEventListener('click', e => { e.stopPropagation(); a.text = ''; next(); });
+    nx.addEventListener('click', e => { e.stopPropagation(); next(); });
+    acts.append(sk, nx); box.append(inp, acts);
+    hint.classList.remove('on');
+    box.onTap = () => finish(box);
+  },
+  final(sc, box) {
+    const y = mk('div', 'year rise'); y.textContent = '2027'; y.style.animationDelay = '.3s'; box.append(y);
+    let d = lines(box, [sc.title], 'serif big', 1.3, 'h1');
+    d = lines(box, sc.lines, 'serif mid', d - .6);
+    const sg = mk('p', 'sign rise'); sg.textContent = guest ? from : fill(sc.sign); sg.style.animationDelay = (d - .4) + 's'; box.append(sg);
+    const wa = mk('a', 'wa rise'); wa.href = waLink(); wa.target = '_blank'; wa.rel = 'noopener'; wa.style.animationDelay = (d + .1) + 's';
+    wa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+    wa.append('Balas lewat WhatsApp');
+    wa.addEventListener('click', e => { e.stopPropagation(); wa.href = waLink(); });
+    const row = mk('div', 'rise'); row.style.animationDelay = (d + .4) + 's';
+    const f = mk('button', 'btn q2'), z = mk('button', 'btn q2'); f.type = z.type = 'button'; f.textContent = 'Kembang api'; z.textContent = 'Ulang dari awal';
+    f.addEventListener('click', e => { e.stopPropagation(); audio(); for (let k = 0; k < 5; k++) later(() => firework(), k * 380); });
+    z.addEventListener('click', e => { e.stopPropagation(); go(0); });
+    row.append(f, z); box.append(wa, mk('br'), row);
+    for (let k = 0; k < 4; k++) later(() => firework(), 900 + k * 700);
+    if (!reduce) autoFw = setInterval(() => firework(), 3600);
+    box.onTap = (x, yy) => { audio(); firework(x, Math.min(yy, H * .45)); };
+  }
+};
+
+stage.addEventListener('click', e => {
+  if (e.target.closest('button,input,a')) return;
+  const box = stage.firstElementChild; if (box && box.onTap) box.onTap(e.clientX, e.clientY);
+});
+back.addEventListener('click', e => { e.stopPropagation(); go(i - 1); });
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('button,input,a')) return;
+  const box = stage.firstElementChild;
+  if (e.key === 'ArrowLeft') go(i - 1);
+  else if ((e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') && box && box.onTap) { e.preventDefault(); box.onTap(W / 2, H * .3); }
+});
+go(0);
+}
+</script>
+<script type="module">
+// Animasi ringan three.js: debu cahaya, motif per versi, kembang api. Gagal muat = halaman tetap jalan tanpa animasi.
+import * as THREE from '../vendor/three.module.min.js';
+const S = JSON.parse(document.getElementById('story').textContent);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('cv');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'low-power' }); } catch (e) { renderer = null; }
+if (renderer) {
+  const small = innerWidth < 700;
+  renderer.setPixelRatio(Math.min(small ? 1.5 : 1.75, devicePixelRatio || 1));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, .1, 100);
+  cam.position.set(0, 0, 10);
+  const css = getComputedStyle(document.documentElement), ACC = new THREE.Color(css.getPropertyValue('--acc').trim()), INK = new THREE.Color('#f3eee6');
+  const tex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const mat = (size, color, op) => new THREE.PointsMaterial({ size, map: tex, color, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+
+  // debu cahaya
+  const nD = small ? 220 : 380, dPos = new Float32Array(nD * 3), dSpd = new Float32Array(nD);
+  for (let k = 0; k < nD; k++) { dPos[k * 3] = (Math.random() - .5) * 20; dPos[k * 3 + 1] = (Math.random() - .5) * 14; dPos[k * 3 + 2] = -Math.random() * 10 + 2; dSpd[k] = .002 + Math.random() * .006; }
+  const dGeo = new THREE.BufferGeometry(); dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+  const dust = new THREE.Points(dGeo, mat(.09, INK, .5)); scene.add(dust);
+
+  // motif
+  let prog = 0, progT = 0, idx = 0;
+  const motif = new THREE.Group(); scene.add(motif);
+  let update = () => {};
+  if (S.motif === 'orbit') {
+    const a = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(3), 3)), mat(.9, new THREE.Color(S.palette[1]), .95));
+    const b = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(3), 3)), mat(.9, ACC, .95));
+    const TR = 90, trails = [0, 1].map(j => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(TR * 3), 3)); const p = new THREE.Points(g, mat(.12, j ? ACC : new THREE.Color(S.palette[1]), .55)); motif.add(p); return p; });
+    motif.add(a, b); motif.position.set(0, 2.1, -2);
+    let r = 2.6;
+    update = (t) => {
+      const meet = S.meetAt ?? 10, k = Math.min(1, idx / meet), tr = (1 - k) * 2.6; r += (tr - r) * .02;
+      const ang = t * .00045, pts = [[Math.cos(ang) * r, Math.sin(ang) * r * .45, Math.sin(ang) * r * .5], [-Math.cos(ang) * r, -Math.sin(ang) * r * .45, -Math.sin(ang) * r * .5]];
+      [a, b].forEach((o, j) => { o.geometry.attributes.position.array.set(pts[j]); o.geometry.attributes.position.needsUpdate = true;
+        const arr = trails[j].geometry.attributes.position.array; arr.copyWithin(3, 0, (TR - 1) * 3); arr.set(pts[j], 0); trails[j].geometry.attributes.position.needsUpdate = true; });
+      const pulse = r < .08 ? 1.25 + .15 * Math.sin(t * .003) : 1; a.material.size = b.material.size = .9 * pulse;
+    };
+  } else {
+    // umum: bola cahaya yang berputar; keluarga: lingkaran cahaya yang menyala satu per satu
+    const n = S.motif === 'house' ? 160 : (small ? 420 : 640), pos = new Float32Array(n * 3), col = new Float32Array(n * 3), th = new Float32Array(n);
+    for (let k = 0; k < n; k++) {
+      if (S.motif === 'house') { const t = k / n * Math.PI * 2, rr = 2.9 + (Math.random() - .5) * .18; pos.set([Math.cos(t) * rr, Math.sin(t) * rr, (Math.random() - .5) * .25], k * 3); th[k] = (k * 37 % n) / n; }
+      else { const y = 1 - (k / (n - 1)) * 2, rr = Math.sqrt(1 - y * y), ph = k * 2.39996; pos.set([Math.cos(ph) * rr * 2.7, y * 2.7, Math.sin(ph) * rr * 2.7], k * 3); th[k] = Math.random(); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const m = mat(S.motif === 'house' ? .32 : .16, 0xffffff, .9); m.vertexColors = true;
+    const pts = new THREE.Points(g, m); motif.add(pts);
+    motif.position.set(0, S.motif === 'house' ? 1.2 : 1.4, -3.5); if (S.motif === 'house') motif.rotation.x = -1.05;
+    const dim = INK.clone().multiplyScalar(.12), lit = new THREE.Color();
+    update = (t) => {
+      motif.rotation.y += S.motif === 'house' ? 0 : .0009; if (S.motif === 'house') motif.rotation.z += .0006;
+      for (let k = 0; k < n; k++) { const on = th[k] < .12 + prog * .88 ? 1 : 0; lit.copy(dim).lerp(ACC, on * (.75 + .25 * Math.sin(t * .002 + k))); col.set([lit.r, lit.g, lit.b], k * 3); }
+      g.attributes.color.needsUpdate = true;
+    };
+  }
+
+  // kembang api
+  const bursts = [], pal = S.palette.map(c => new THREE.Color(c));
+  const toWorld = (x, y, z = -2) => { const v = new THREE.Vector3((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1, .5).unproject(cam); const d = v.sub(cam.position).normalize(); return cam.position.clone().add(d.multiplyScalar((z - cam.position.z) / d.z)); };
+  function firework(x, y) {
+    if (reduce) return;
+    x = x ?? innerWidth * (.2 + Math.random() * .6); y = y ?? innerHeight * (.14 + Math.random() * .26);
+    const at = toWorld(x, y, -1.5 - Math.random() * 2), n = small ? 110 : 160, heart = S.heart && Math.random() < .35;
+    const p = new Float32Array(n * 3), v = new Float32Array(n * 3), sp = .045 + Math.random() * .02;
+    for (let k = 0; k < n; k++) {
+      p.set([at.x, at.y, at.z], k * 3);
+      if (heart) { const t = k / n * Math.PI * 2; v.set([Math.sin(t) ** 3 * sp, (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16 * sp, (Math.random() - .5) * sp * .2], k * 3); }
+      else { const u = Math.random() * 2 - 1, ph = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u), m = sp * (.7 + Math.random() * .3); v.set([s * Math.cos(ph) * m, u * m, s * Math.sin(ph) * m], k * 3); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    const pt = new THREE.Points(g, mat(.13, pal[Math.floor(Math.random() * pal.length)], 1)); scene.add(pt);
+    bursts.push({ pt, v, life: 1 });
+    if (window.onBoom) window.onBoom();
+  }
+  window.FX3 = { firework, progress(p, i) { progT = p; idx = i; } };
+  if (window.FXstate) { progT = prog = window.FXstate.p; idx = window.FXstate.i; }
+
+  let px = 0, py = 0, tx = 0, ty = 0, run = true;
+  addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * .6; ty = (e.clientY / innerHeight - .5) * .4; });
+  addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); });
+  renderer.setSize(innerWidth, innerHeight, false);
+  document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) requestAnimationFrame(loop); });
+  function loop(t) {
+    if (!run) return;
+    prog += (progT - prog) * .03; px += (tx - px) * .03; py += (ty - py) * .03;
+    cam.position.set(px, -py - prog * .4, 10 - prog * 1.1); cam.lookAt(0, .4 - prog * .3, -3);
+    for (let k = 0; k < nD; k++) { dPos[k * 3 + 1] += dSpd[k]; if (dPos[k * 3 + 1] > 7) dPos[k * 3 + 1] = -7; }
+    dGeo.attributes.position.needsUpdate = true; dust.rotation.y = t * .00002;
+    update(t);
+    for (let k = bursts.length - 1; k >= 0; k--) {
+      const b = bursts[k], arr = b.pt.geometry.attributes.position.array;
+      for (let q = 0; q < arr.length; q += 3) { b.v[q] *= .975; b.v[q + 1] = b.v[q + 1] * .975 - .00055; b.v[q + 2] *= .975; arr[q] += b.v[q]; arr[q + 1] += b.v[q + 1]; arr[q + 2] += b.v[q + 2]; }
+      b.pt.geometry.attributes.position.needsUpdate = true; b.life -= .0075; b.pt.material.opacity = Math.max(0, b.life) ** 1.4;
+      if (b.life <= 0) { scene.remove(b.pt); b.pt.geometry.dispose(); b.pt.material.dispose(); bursts.splice(k, 1); }
+    }
+    renderer.render(scene, cam);
+    if (!reduce || bursts.length) requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  if (reduce) { const p0 = window.FX3.progress; window.FX3.progress = (p, i) => { p0(p, i); prog = p; requestAnimationFrame(loop); }; }
+}
+</script>
+</body>
+</html>
